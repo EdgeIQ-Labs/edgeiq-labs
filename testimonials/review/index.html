@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review Testimonial — EdgeIQ Labs</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="stylesheet" href="/css/design-system.css?v=42" />
+  <style>
+    body { background: #0b0f14; color: #e8eef7; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    main { max-width: 720px; margin: 64px auto; padding: 0 20px; }
+    .review-card { background: #121923; border: 1px solid #233142; border-radius: 16px; padding: 28px; }
+    .review-eyebrow { color: #3dd9ff; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 10px; }
+    h1 { font-size: 1.5rem; margin: 0 0 18px; }
+    .review-meta { color: #9fb0c7; font-size: 0.9rem; line-height: 1.7; margin: 0 0 18px; }
+    blockquote { background: #0b0f14; border-left: 3px solid #3dd9ff; border-radius: 0 8px 8px 0; padding: 16px 18px; margin: 0 0 24px; white-space: pre-wrap; line-height: 1.6; }
+    .review-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    button { border: 0; border-radius: 9px; font-weight: 700; font-size: 0.9rem; padding: 11px 20px; cursor: pointer; }
+    .approve { background: #70f0a8; color: #071018; }
+    .reject { background: transparent; color: #e8eef7; border: 1px solid #233142; }
+    .status { color: #9fb0c7; font-size: 0.88rem; margin: 18px 0 0; }
+    .status.error { color: #ff8080; }
+    a { color: #3dd9ff; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="review-card">
+      <p class="review-eyebrow">Internal review</p>
+      <h1 id="title">Loading testimonial…</h1>
+      <p class="review-meta" id="meta"></p>
+      <blockquote id="quote"></blockquote>
+      <div class="review-actions" id="actions" hidden>
+        <button type="button" class="approve" id="approve">Approve & publish</button>
+        <button type="button" class="reject" id="reject">Reject</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var id = params.get('id') || '';
+      var token = params.get('token') || '';
+      var statusEl = document.getElementById('status');
+
+      if (!id || !token) {
+        document.getElementById('title').textContent = 'Invalid review link';
+        statusEl.textContent = 'This link is missing its submission ID or signed token.';
+        statusEl.className = 'status error';
+        return;
+      }
+
+      fetch('/api/testimonials?review=' + encodeURIComponent(id) + '&token=' + encodeURIComponent(token), {
+        headers: { Accept: 'application/json' }
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('This review link is invalid or expired.');
+          return res.json();
+        })
+        .then(function (data) {
+          var item = data.item || {};
+          document.getElementById('title').textContent = item.name + ' · ' + item.product;
+          document.getElementById('meta').textContent = [
+            'Email: ' + (item.email || '-'),
+            'Role: ' + (item.role || '-'),
+            'Company: ' + (item.company || '-'),
+            'Rating: ' + (item.rating || '-') + '/5',
+            'Status: ' + (item.status || '-')
+          ].join('\n');
+          document.getElementById('meta').style.whiteSpace = 'pre-line';
+          document.getElementById('quote').textContent = '“' + (item.quote || '') + '”';
+          document.getElementById('actions').hidden = false;
+
+          function act(action, actionToken) {
+            statusEl.textContent = action === 'approve' ? 'Publishing…' : 'Rejecting…';
+            statusEl.className = 'status';
+            fetch('/api/testimonials', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ action: action, id: item.id, token: actionToken })
+            })
+              .then(function (res) { return res.json().then(function (body) { return { ok: res.ok, body: body }; }); })
+              .then(function (result) {
+                if (!result.ok || !result.body.ok) throw new Error(result.body.error || 'Action failed.');
+                statusEl.textContent = action === 'approve' ? 'Approved. The quote is now public.' : 'Rejected. Nothing was published.';
+                document.getElementById('actions').hidden = true;
+              })
+              .catch(function (error) {
+                statusEl.textContent = error.message || 'Action failed.';
+                statusEl.className = 'status error';
+              });
+          }
+
+          document.getElementById('approve').addEventListener('click', function () { act('approve', data.tokens.approve); });
+          document.getElementById('reject').addEventListener('click', function () { act('reject', data.tokens.reject); });
+        })
+        .catch(function (error) {
+          document.getElementById('title').textContent = 'Review unavailable';
+          statusEl.textContent = error.message || 'Could not load this testimonial.';
+          statusEl.className = 'status error';
+        });
+    })();
+  </script>
+</body>
+</html>
