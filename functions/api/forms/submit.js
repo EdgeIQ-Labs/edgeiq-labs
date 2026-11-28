@@ -106,7 +106,7 @@ function makePreview(fields, answers) {
 }
 
 async function notifyOwner(env, form, fields, answers, submissionId) {
-  if (!env.RESEND_API_KEY) return;
+  if (!env.RESEND_API_KEY) return false;
   try {
     const lines = fields.map(field => {
       const value = field.type === 'checkbox'
@@ -129,9 +129,12 @@ async function notifyOwner(env, form, fields, answers, submissionId) {
     });
     if (!res.ok) {
       console.error(`Forms: Resend notification failed (${res.status})`);
+      return false;
     }
+    return true;
   } catch (e) {
     console.error(`Forms: Resend notification failed (${e && e.message ? e.message : 'unknown error'})`);
+    return false;
   }
 }
 
@@ -204,9 +207,9 @@ export async function onRequest(context) {
     ].slice(0, 100)));
     await kv.put(usageKey, String(used + 1));
 
-    await notifyOwner(context.env, form, fields, cleaned.answers, submissionId);
+    const notified = await notifyOwner(context.env, form, fields, cleaned.answers, submissionId);
 
-    return json({ ok: true, submissionId });
+    return json({ ok: true, submissionId, notified });
   } catch (e) {
     return json({ error: 'Failed to submit form' }, 500);
   }
