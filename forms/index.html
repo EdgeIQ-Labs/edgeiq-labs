@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Describe a form in plain English and let EdgeIQ Labs AI build it. Edit fields, publish a shareable link, and collect submissions with a free plan.">
+<title>AI Forms Builder — EdgeIQ Labs</title>
+<link rel="stylesheet" href="/css/design-system.css?v=28">
+<style>
+  :root {
+    --bg: #0b0f14;
+    --card: #121923;
+    --card2: #0e1621;
+    --text: #e8eef7;
+    --muted: #9fb0c7;
+    --primary: #3dd9ff;
+    --accent: #3dd9ff;
+    --border: #233142;
+    --green: #3de19e;
+    --red: #ff6b6b;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+  }
+  html { color-scheme: dark; background: var(--bg); }
+  body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; min-height: 100vh; }
+  a { color: var(--primary); }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .site-nav { border-bottom: 1px solid var(--border); background: rgba(11,15,20,0.94); position: sticky; top: 0; z-index: 20; }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 14px 20px; max-width: 1080px; margin: 0 auto; }
+  .brand { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; color: var(--text); text-decoration: none; }
+  .brand span { color: var(--primary); }
+  .nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .nav-links a { color: var(--muted); font-size: 0.9rem; text-decoration: none; padding: 6px 10px; border-radius: 6px; }
+  .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+  .hero { padding: 64px 0 32px; text-align: center; }
+  .eyebrow { display: inline-block; color: var(--primary); border: 1px solid rgba(61,217,255,0.3); background: rgba(61,217,255,0.08); border-radius: 999px; padding: 4px 12px; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+  h1 { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -0.035em; margin: 0 0 14px; }
+  h2 { font-size: 1.5rem; letter-spacing: -0.02em; margin: 0 0 8px; }
+  h3 { font-size: 1.05rem; margin: 0 0 8px; }
+  .lead { color: var(--muted); max-width: 620px; margin: 0 auto 28px; }
+  .section { padding: 28px 0; }
+  .section-subtitle { color: var(--muted); margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px; box-shadow: 0 2px 12px rgba(0,0,0,0.25); }
+  .generator { text-align: left; max-width: 760px; margin: 0 auto; }
+  .label { display: block; font-weight: 600; font-size: 0.9rem; margin: 0 0 8px; }
+  .input, .textarea, select { width: 100%; padding: 12px 14px; background: var(--card2); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text); font: inherit; outline: none; }
+  .input:focus, .textarea:focus, select:focus { border-color: var(--primary); }
+  .input::placeholder, .textarea::placeholder { color: var(--muted); opacity: 0.65; }
+  .textarea { min-height: 128px; resize: vertical; }
+  .field-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; margin-top: 16px; }
+  .field-row > .grow { flex: 1 1 240px; min-width: 200px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: var(--radius-md); border: 1px solid transparent; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; }
+  .btn-primary { background: var(--primary); color: #071018; }
+  .btn-secondary { background: transparent; border-color: var(--border); color: var(--text); }
+  .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-danger { background: transparent; border-color: rgba(255,107,107,0.45); color: var(--red); }
+  .btn-sm { padding: 7px 12px; font-size: 0.85rem; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .banner { border: 1px solid var(--border); border-left: 3px solid var(--primary); background: var(--card2); border-radius: var(--radius-md); padding: 14px 18px; color: var(--muted); margin: 0 0 22px; }
+  .banner strong { color: var(--text); }
+  .banner.ok { border-left-color: var(--green); color: var(--text); }
+  .banner.error { border-left-color: var(--red); color: var(--red); }
+  .status { min-height: 1.5em; margin-top: 12px; font-size: 0.92rem; color: var(--muted); }
+  .status.error { color: var(--red); }
+  .status.ok { color: var(--green); }
+  .builder-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .field-editor { background: var(--card2); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; margin-top: 12px; }
+  .field-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .field-head span { font-weight: 700; color: var(--primary); font-size: 0.88rem; }
+  .field-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .checkbox-line { display: flex; align-items: center; gap: 9px; margin-top: 12px; color: var(--muted); font-size: 0.92rem; }
+  .checkbox-line input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--primary); }
+  .options { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .option-row { display: flex; gap: 8px; margin-bottom: 8px; }
+  .option-row .input { flex: 1; }
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+  .list { display: grid; gap: 14px; }
+  .list-item { background: var(--card2); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; }
+  .list-item h3 { word-break: break-word; }
+  .meta { color: var(--muted); font-size: 0.84rem; }
+  .share { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .share a { word-break: break-all; font-size: 0.9rem; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .subs { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 12px; }
+  .sub { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; word-break: break-word; }
+  .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+  .price-card { display: flex; flex-direction: column; }
+  .price-card.featured { border-color: var(--primary); box-shadow: 0 0 0 1px rgba(61,217,255,0.18); }
+  .price { font-size: 2rem; font-weight: 800; color: var(--text); letter-spacing: -0.03em; margin: 4px 0 10px; }
+  .price small { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+  .features { color: var(--muted); font-size: 0.92rem; line-height: 1.8; margin-bottom: 20px; }
+  .price-card .btn { margin-top: auto; text-align: center; }
+  .footer { border-top: 1px solid var(--border); color: var(--muted); text-align: center; padding: 28px 20px; font-size: 0.84rem; margin-top: 40px; }
+  .footer a { color: var(--muted); margin: 0 8px; }
+  .footer a:hover { color: var(--primary); }
+  .hidden { display: none !important; }
+  @media (max-width: 720px) {
+    .hero { padding: 42px 0 20px; }
+    .card { padding: 16px; }
+    .nav-links a { padding: 5px 7px; font-size: 0.84rem; }
+    .btn { width: 100%; }
+    .actions .btn, .share .btn { width: auto; }
+  }
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="/">EdgeIQ<span> Labs</span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/products/">Products</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Free to start · No signup</span>
+      <h1>Describe a form. Get a form.</h1>
+      <p class="lead">Tell the AI what you need in plain English. Edit the fields, save, and share a live link in seconds.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Account and usage">
+    <div class="container">
+      <div id="entitlementBanner" class="banner" role="status">Enter your email below to see your plan and monthly usage.</div>
+      <div id="upgradeMessage" class="banner ok hidden" role="status"></div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Generate a form">
+    <div class="container">
+      <div class="card generator">
+        <h2>Start with a prompt</h2>
+        <p class="section-subtitle">Example: &ldquo;Customer intake form with name, email, issue type and a message box.&rdquo;</p>
+        <form id="generateForm">
+          <label class="label" for="prompt">What should the form ask?</label>
+          <textarea id="prompt" class="textarea" maxlength="2000" placeholder="Describe your form..." required></textarea>
+          <div class="field-row">
+            <div class="grow">
+              <label class="label" for="emailInput">Your email (your account)</label>
+              <input id="emailInput" class="input" type="email" autocomplete="email" placeholder="you@example.com" required>
+            </div>
+            <button id="generateBtn" class="btn btn-primary" type="submit">Generate form</button>
+          </div>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="builder" class="section hidden" aria-label="Edit generated form">
+    <div class="container">
+      <div class="card">
+        <h2>Edit your form</h2>
+        <p class="section-subtitle">Change anything before you publish. Up to 20 fields.</p>
+        <div class="builder-grid">
+          <div>
+            <label class="label" for="formTitle">Title</label>
+            <input id="formTitle" class="input" type="text" maxlength="120">
+          </div>
+          <div>
+            <label class="label" for="formDescription">Description</label>
+            <input id="formDescription" class="input" type="text" maxlength="300">
+          </div>
+        </div>
+        <div id="fieldsList" aria-label="Form fields"></div>
+        <div class="toolbar">
+          <button id="addFieldBtn" class="btn btn-secondary" type="button">Add field</button>
+          <button id="saveBtn" class="btn btn-primary" type="button">Save form</button>
+        </div>
+        <p id="saveStatus" class="status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="My forms">
+    <div class="container">
+      <div class="card">
+        <div class="field-head">
+          <div>
+            <h2>My forms</h2>
+            <p class="section-subtitle">Copy a share link or review submissions.</p>
+          </div>
+          <button id="refreshFormsBtn" class="btn btn-secondary btn-sm" type="button">Refresh</button>
+        </div>
+        <div id="formsList" class="list"><p class="meta">Enter your email to load your forms.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section" aria-label="Pricing">
+    <div class="container">
+      <h2>Simple pricing</h2>
+      <p class="section-subtitle">Start free. Upgrade whenever you need more.</p>
+      <div class="pricing">
+        <div class="card price-card">
+          <h3>Free</h3>
+          <div class="price">$0 <small>/ month</small></div>
+          <p class="features">3 forms per month<br>100 submissions per month<br>All field types<br>Shareable links</p>
+          <button class="btn btn-secondary" type="button" id="freePlanBtn">Current plan</button>
+        </div>
+        <div class="card price-card featured">
+          <h3>Pro</h3>
+          <div class="price">$9 <small>/ month</small></div>
+          <p class="features">Effectively unlimited forms<br>10,000 submissions per month<br>All field types<br>Priority support</p>
+          <a id="proCheckout" class="btn btn-primary" href="/api/forms/checkout?plan=pro&email=">Upgrade to Pro</a>
+        </div>
+        <div class="card price-card">
+          <h3>Team</h3>
+          <div class="price">$19 <small>/ month</small></div>
+          <p class="features">Everything in Pro<br>Higher volume headroom<br>Shared workflows<br>Priority support</p>
+          <a id="teamCheckout" class="btn btn-secondary" href="/api/forms/checkout?plan=team&email=">Upgrade to Team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <a href="/">Home</a><a href="/products/">Products</a><a href="/privacy/">Privacy</a><a href="#pricing">Pricing</a>
+  <div style="margin-top:10px">&copy; EdgeIQ Labs — AI Forms Builder</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var EMAIL_KEY = 'edgeiq_forms_email';
+  var ENTITLEMENT_KEY = 'edgeiq_forms_entitlement';
+  var TYPES = ['text', 'email', 'textarea', 'select', 'radio', 'checkbox', 'number', 'date', 'phone'];
+  var HOST = 'https://edgeiqlabs.com/f/';
+
+  var els = {
+    form: document.getElementById('generateForm'),
+    prompt: document.getElementById('prompt'),
+    email: document.getElementById('emailInput'),
+    generateBtn: document.getElementById('generateBtn'),
+    status: document.getElementById('status'),
+    banner: document.getElementById('entitlementBanner'),
+    upgrade: document.getElementById('upgradeMessage'),
+    builder: document.getElementById('builder'),
+    title: document.getElementById('formTitle'),
+    description: document.getElementById('formDescription'),
+    fields: document.getElementById('fieldsList'),
+    addField: document.getElementById('addFieldBtn'),
+    save: document.getElementById('saveBtn'),
+    saveStatus: document.getElementById('saveStatus'),
+    forms: document.getElementById('formsList'),
+    refresh: document.getElementById('refreshFormsBtn'),
+    pro: document.getElementById('proCheckout'),
+    team: document.getElementById('teamCheckout'),
+    free: document.getElementById('freePlanBtn')
+  };
+
+  var current = { title: '', description: '', fields: [] };
+
+  function el(tag, options, children) {
+    var node = document.createElement(tag);
+    var opts = options || {};
+    if (opts.text !== undefined) node.textContent = String(opts.text);
+    if (opts.className) node.className = opts.className;
+    if (opts.type) node.type = opts.type;
+    if (opts.href) node.href = opts.href;
+    if (opts.value !== undefined) node.value = String(opts.value);
+    if (opts.placeholder !== undefined) node.placeholder = String(opts.placeholder);
+    if (opts.maxLength !== undefined) node.maxLength = opts.maxLength;
+    if (opts.for) node.htmlFor = opts.for;
+    if (opts.role) node.setAttribute('role', opts.role);
+    if (opts.attrs) {
+      Object.keys(opts.attrs).forEach(function (key) { node.setAttribute(key, String(opts.attrs[key])); });
+    }
+    if (opts.on) {
+      Object.keys(opts.on).forEach(function (key) { node.addEventListener(key, opts.on[key]); });
+    }
+    (children || []).forEach(function (child) {
+      if (child) node.appendChild(child);
+    });
+    return node;
+  }
+
+  function clean(value) {
+    return String(value === null || value === undefined ? '' : value)
+      .replace(/<[^>]*>/g, '')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function emailValue() {
+    return clean(els.email.value).toLowerCase();
+  }
+
+  function setStatus(message, kind) {
+    els.status.textContent = message || '';
+    els.status.className = 'status' + (kind ? ' ' + kind : '');
+  }
+
+  function setSaveStatus(message, kind) {
+    els.saveStatus.textContent = message || '';
+    els.saveStatus.className = 'status' + (kind ? ' ' + kind : '');
+  }
+
+  function readJson(response) {
+    return response.json().catch(function () { return {}; }).then(function (data) {
+      if (!response.ok) {
+        var err = new Error(clean(data.error) || ('Request failed (' + response.status + ')'));
+        err.data = data;
+        throw err;
+      }
+      return data;
+    });
+  }
+
+  function normalizeField(raw, index) {
+    var source = raw && typeof raw === 'object' ? raw : {};
+    var type = TYPES.indexOf(source.type) !== -1 ? source.type : 'text';
+    var rawOptions = Array.isArray(source.options) ? source.options : [];
+    var options = rawOptions.map(clean).filter(Boolean).slice(0, 8);
+    if ((type === 'select' || type === 'radio') && options.length < 2) {
+      options = ['Option 1', 'Option 2'];
+    }
+    if (type !== 'select' && type !== 'radio') options = [];
+    return {
+      id: clean(source.id) || ('f' + Date.now().toString(36) + index),
+      label: clean(source.label).slice(0, 120) || ('Field ' + (index + 1)),
+      type: type,
+      placeholder: clean(source.placeholder).slice(0, 200),
+      required: Boolean(source.required),
+      options: options
+    };
+  }
+
+  function persistEmail() {
+    var email = emailValue();
+    if (email) {
+      try { localStorage.setItem(EMAIL_KEY, email); } catch (e) { /* storage unavailable */ }
+    }
+    updateCheckoutLinks(email);
+    return email;
+  }
+
+  function updateCheckoutLinks(email) {
+    var suffix = '?plan=%PLAN%&email=' + encodeURIComponent(email || '');
+    els.pro.href = '/api/forms/checkout' + suffix.replace('%PLAN%', 'pro');
+    els.team.href = '/api/forms/checkout' + suffix.replace('%PLAN%', 'team');
+  }
+
+  function loadUsage() {
+    var email = emailValue();
+    if (!email) {
+      els.banner.className = 'banner';
+      els.banner.textContent = 'Enter your email above to see your plan and monthly usage.';
+      return Promise.resolve(null);
+    }
+    return fetch('/api/forms/me?email=' + encodeURIComponent(email))
+      .then(readJson)
+      .then(function (data) {
+        var plan = clean(data.plan) || 'free';
+        var formsUsed = Number(data.formsUsed) || 0;
+        var formsLimit = Number(data.formsLimit) || 3;
+        var subsUsed = Number(data.subsUsed) || 0;
+        var subsLimit = Number(data.subsLimit) || 100;
+        els.banner.className = 'banner' + (plan === 'free' ? '' : ' ok');
+        els.banner.textContent = '';
+        els.banner.appendChild(el('strong', { text: plan.toUpperCase() + ' plan' }));
+        els.banner.appendChild(document.createTextNode(
+          ' — ' + formsUsed + '/' + formsLimit + ' forms this month, ' +
+          subsUsed + '/' + subsLimit + ' submissions this month.'
+        ));
+        if (plan === 'pro' || plan === 'team') {
+          try { localStorage.setItem(ENTITLEMENT_KEY, JSON.stringify({ email: email, plan: plan, status: 'active' })); } catch (e) { /* ignore */ }
+        }
+        return data;
+      })
+      .catch(function (err) {
+        els.banner.className = 'banner error';
+        els.banner.textContent = 'Could not load usage: ' + err.message;
+        return null;
+      });
+  }
+
+  function renderFields() {
+    while (els.fields.firstChild) els.fields.removeChild(els.fields.firstChild);
+    current.fields.forEach(function (field, index) {
+      var card = el('div', { className: 'field-editor' });
+      var head = el('div', { className: 'field-head' }, [
+        el('span', { text: 'Field ' + (index + 1) }),
+        el('button', {
+          className: 'btn btn-danger btn-sm', type: 'button', text: 'Remove',
+          on: { click: function () { current.fields.splice(index, 1); renderFields(); } }
+        })
+      ]);
+      var labelInput = el('input', {
+        className: 'input', type: 'text', value: field.label, maxLength: 120,
+        attrs: { 'aria-label': 'Label for field ' + (index + 1) },
+        on: { input: function (event) { field.label = event.target.value.slice(0, 120); } }
+      });
+      var typeSelect = el('select', {
+        attrs: { 'aria-label': 'Type for field ' + (index + 1) },
+        on: { change: function (event) {
+          field.type = TYPES.indexOf(event.target.value) !== -1 ? event.target.value : 'text';
+          if (field.type === 'select' || field.type === 'radio') {
+            while (field.options.length < 2) field.options.push('Option ' + (field.options.length + 1));
+          } else {
+            field.options = [];
+          }
+          renderFields();
+        } }
+      });
+      TYPES.forEach(function (type) {
+        typeSelect.appendChild(el('option', { value: type, text: type }));
+      });
+      typeSelect.value = field.type;
+      var placeholderInput = el('input', {
+        className: 'input', type: 'text', value: field.placeholder,
+        placeholder: 'Placeholder (optional)',
+        attrs: { 'aria-label': 'Placeholder for field ' + (index + 1) },
+        on: { input: function (event) { field.placeholder = event.target.value.slice(0, 200); } }
+      });
+      if (field.type === 'select' || field.type === 'radio' || field.type === 'checkbox' || field.type === 'date') {
+        placeholderInput.disabled = true;
+      }
+      var controls = el('div', { className: 'field-controls' }, [
+        el('div', {}, [el('label', { className: 'label', text: 'Label', for: labelInput.id }), labelInput]),
+        el('div', {}, [el('label', { className: 'label', text: 'Type' }), typeSelect]),
+        el('div', {}, [el('label', { className: 'label', text: 'Placeholder' }), placeholderInput])
+      ]);
+      card.appendChild(head);
+      card.appendChild(controls);
+      var requiredId = 'req-' + index;
+      var required = el('input', {
+        type: 'checkbox', attrs: { id: requiredId },
+        on: { change: function (event) { field.required = event.target.checked; } }
+      });
+      required.checked = Boolean(field.required);
+      card.appendChild(el('label', { className: 'checkbox-line', for: requiredId }, [
+        required, document.createTextNode('Required field')
+      ]));
+
+      if (field.type === 'select' || field.type === 'radio') {
+        var optionsBox = el('div', { className: 'options' });
+        optionsBox.appendChild(el('div', { className: 'label', text: 'Options (2–8)' }));
+        field.options.forEach(function (option, optionIndex) {
+          var optionInput = el('input', {
+            className: 'input', type: 'text', value: option, maxLength: 120,
+            placeholder: 'Option ' + (optionIndex + 1),
+            attrs: { 'aria-label': 'Option ' + (optionIndex + 1) + ' for field ' + (index + 1) },
+            on: { input: function (event) { field.options[optionIndex] = event.target.value; } }
+          });
+          optionsBox.appendChild(el('div', { className: 'option-row' }, [
+            optionInput,
+            el('button', {
+              className: 'btn btn-danger btn-sm', type: 'button', text: 'Remove option',
+              on: { click: function () { field.options.splice(optionIndex, 1); renderFields(); } }
+            })
+          ]));
+        });
+        var addOption = el('button', {
+          className: 'btn btn-secondary btn-sm', type: 'button', text: 'Add option',
+          on: { click: function () {
+            if (field.options.length >= 8) return;
+            field.options.push('Option ' + (field.options.length + 1));
+            renderFields();
+          } }
+        });
+        addOption.disabled = field.options.length >= 8;
+        optionsBox.appendChild(addOption);
+        card.appendChild(optionsBox);
+      }
+      els.fields.appendChild(card);
+    });
+    els.addField.disabled = current.fields.length >= 20;
+  }
+
+  function showEditor(form) {
+    current = {
+      title: clean(form && form.title) || 'Untitled form',
+      description: clean(form && form.description),
+      fields: ((form && Array.isArray(form.fields)) ? form.fields : []).slice(0, 20).map(normalizeField)
+    };
+    els.title.value = current.title;
+    els.description.value = current.description;
+    renderFields();
+    els.builder.classList.remove('hidden');
+    els.builder.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function validateForm() {
+    current.title = clean(els.title.value).slice(0, 120);
+    current.description = clean(els.description.value).slice(0, 300);
+    if (!current.title) { setSaveStatus('Add a title before saving.', 'error'); return null; }
+    if (!current.fields.length) { setSaveStatus('Add at least one field.', 'error'); return null; }
+    var fields = current.fields.map(normalizeField);
+    for (var i = 0; i < fields.length; i++) {
+      if (!fields[i].label) { setSaveStatus('Every field needs a label.', 'error'); return null; }
+      if ((fields[i].type === 'select' || fields[i].type === 'radio') && fields[i].options.length < 2) {
+        setSaveStatus('Select and radio fields need at least 2 options.', 'error');
+        return null;
+      }
+    }
+    return { title: current.title, description: current.description, fields: fields };
+  }
+
+  function loadForms() {
+    var email = emailValue();
+    if (!email) {
+      while (els.forms.firstChild) els.forms.removeChild(els.forms.firstChild);
+      els.forms.appendChild(el('p', { className: 'meta', text: 'Enter your email to load your forms.' }));
+      return Promise.resolve();
+    }
+    return fetch('/api/forms/list?email=' + encodeURIComponent(email))
+      .then(readJson)
+      .then(function (data) {
+        var forms = Array.isArray(data.forms) ? data.forms : [];
+        while (els.forms.firstChild) els.forms.removeChild(els.forms.firstChild);
+        if (!forms.length) {
+          els.forms.appendChild(el('p', { className: 'meta', text: 'No forms yet. Generate one above to get started.' }));
+          return;
+        }
+        forms.forEach(function (item) {
+          var raw = item && typeof item === 'object' ? item : {};
+          var id = clean(raw.id);
+          var title = clean(raw.title) || 'Untitled form';
+          var createdAt = clean(raw.createdAt);
+          var share = HOST + id;
+          var subsBox = el('div', { className: 'subs hidden' });
+          var itemNode = el('div', { className: 'list-item' }, [
+            el('h3', { text: title }),
+            el('p', { className: 'meta', text: createdAt ? 'Created ' + createdAt : '' }),
+            el('div', { className: 'share' }, [
+              el('a', { href: share, text: share, target: '_blank', attrs: { rel: 'noopener noreferrer' } }),
+              el('button', {
+                className: 'btn btn-secondary btn-sm', type: 'button', text: 'Copy link',
+                on: { click: function () { copyText(share, 'Share link copied.'); } }
+              })
+            ])
+          ]);
+          var subButton = el('button', {
+            className: 'btn btn-secondary btn-sm', type: 'button', text: 'View submissions',
+            on: { click: function () {
+              if (!subsBox.classList.contains('hidden')) {
+                subsBox.classList.add('hidden');
+                subButton.textContent = 'View submissions';
+                return;
+              }
+              subButton.disabled = true;
+              subsBox.classList.remove('hidden');
+              while (subsBox.firstChild) subsBox.removeChild(subsBox.firstChild);
+              subsBox.appendChild(el('p', { className: 'meta', text: 'Loading submissions...' }));
+              loadSubmissions(id, email, subsBox).then(function () { subButton.disabled = false; });
+            } }
+          });
+          itemNode.appendChild(el('div', { className: 'actions' }, [subButton]));
+          itemNode.appendChild(subsBox);
+          els.forms.appendChild(itemNode);
+        });
+      })
+      .catch(function (err) {
+        while (els.forms.firstChild) els.forms.removeChild(els.forms.firstChild);
+        els.forms.appendChild(el('p', { className: 'meta', text: 'Could not load forms: ' + err.message }));
+      });
+  }
+
+  function loadSubmissions(id, email, container) {
+    return fetch('/api/forms/submissions?id=' + encodeURIComponent(id) + '&email=' + encodeURIComponent(email))
+      .then(readJson)
+      .then(function (data) {
+        var list = Array.isArray(data.submissions) ? data.submissions : [];
+        while (container.firstChild) container.removeChild(container.firstChild);
+        if (!list.length) {
+          container.appendChild(el('p', { className: 'meta', text: 'No submissions yet.' }));
+          return;
+        }
+        list.forEach(function (raw) {
+          var sub = raw && typeof raw === 'object' ? raw : {};
+          var when = clean(sub.submittedAt);
+          var preview = clean(sub.preview);
+          if (!preview && sub.answers && typeof sub.answers === 'object') {
+            preview = Object.keys(sub.answers).map(function (key) {
+              var value = clean(sub.answers[key]);
+              return clean(key) + ': ' + (value || '(empty)');
+            }).join(' · ');
+          }
+          container.appendChild(el('div', { className: 'sub' }, [
+            el('strong', { text: when || 'Submission' }),
+            document.createTextNode(preview ? ' — ' + preview : '')
+          ]));
+        });
+      })
+      .catch(function (err) {
+        while (container.firstChild) container.removeChild(container.firstChild);
+        container.appendChild(el('p', { className: 'meta', text: 'Could not load submissions: ' + err.message }));
+      });
+  }
+
+  function copyText(text, message) {
+    var done = function () { setSaveStatus(message, 'ok'); };
+    var fallback = function () {
+      var temp = el('textarea', { value: text });
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try { document.execCommand('copy'); done(); }
+      catch (e) { setSaveStatus('Copy failed — select the link manually.', 'error'); }
+      document.body.removeChild(temp);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  els.form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var prompt = clean(els.prompt.value);
+    var email = persistEmail();
+    if (!prompt) { setStatus('Describe the form you want first.', 'error'); return; }
+    if (!email) { setStatus('Enter your email to continue.', 'error'); els.email.focus(); return; }
+    els.generateBtn.disabled = true;
+    setStatus('Generating your form...');
+    fetch('/api/forms/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: prompt, email: email })
+    })
+      .then(readJson)
+      .then(function (data) {
+        showEditor(data.form);
+        setStatus('Form generated. Edit it below, then save.', 'ok');
+        loadUsage();
+      })
+      .catch(function (err) { setStatus('Generation failed: ' + err.message, 'error'); })
+      .then(function () { els.generateBtn.disabled = false; });
+  });
+
+  els.email.addEventListener('input', function () {
+    var email = persistEmail();
+    if (email) { loadUsage(); loadForms(); }
+  });
+
+  els.addField.addEventListener('click', function () {
+    if (current.fields.length >= 20) return;
+    current.fields.push(normalizeField({ label: 'Field ' + (current.fields.length + 1), type: 'text' }, current.fields.length));
+    renderFields();
+  });
+
+  els.save.addEventListener('click', function () {
+    var email = persistEmail();
+    if (!email) { setSaveStatus('Enter your email before saving.', 'error'); els.email.focus(); return; }
+    var payload = validateForm();
+    if (!payload) return;
+    els.save.disabled = true;
+    setSaveStatus('Saving...');
+    fetch('/api/forms/save', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: email,
+        title: payload.title,
+        description: payload.description,
+        fields: payload.fields
+      })
+    })
+      .then(readJson)
+      .then(function (data) {
+        var url = clean(data.url);
+        setSaveStatus('Saved.', 'ok');
+        if (url) {
+          els.saveStatus.appendChild(document.createTextNode(' Share link: '));
+          els.saveStatus.appendChild(el('a', { href: url, text: url, target: '_blank', attrs: { rel: 'noopener noreferrer' } }));
+        }
+        loadUsage();
+        loadForms();
+      })
+      .catch(function (err) {
+        var message = 'Save failed: ' + err.message;
+        setSaveStatus(message, 'error');
+        if (err.data && err.data.upgradeUrl) {
+          els.saveStatus.appendChild(document.createTextNode(' '));
+          els.saveStatus.appendChild(el('a', { href: String(err.data.upgradeUrl), text: 'See pricing' }));
+        }
+      })
+      .then(function () { els.save.disabled = false; });
+  });
+
+  els.refresh.addEventListener('click', function () { loadUsage(); loadForms(); });
+  els.free.addEventListener('click', function () {
+    document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  function verifyUpgrade() {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('upgraded') !== 'true') return Promise.resolve(false);
+    var sessionId = clean(params.get('session_id'));
+    if (!sessionId) return Promise.resolve(false);
+    els.upgrade.classList.remove('hidden');
+    els.upgrade.textContent = 'Confirming your upgrade...';
+    return fetch('/api/forms/verify?session_id=' + encodeURIComponent(sessionId))
+      .then(readJson)
+      .then(function (data) {
+        var plan = clean(data.plan) || 'pro';
+        var email = clean(data.email).toLowerCase();
+        try {
+          if (email) localStorage.setItem(EMAIL_KEY, email);
+          localStorage.setItem(ENTITLEMENT_KEY, JSON.stringify({ email: email, plan: plan, status: 'active' }));
+        } catch (e) { /* ignore */ }
+        if (email) { els.email.value = email; updateCheckoutLinks(email); }
+        els.upgrade.className = 'banner ok';
+        els.upgrade.textContent = 'Upgrade confirmed — your ' + plan.toUpperCase() + ' plan is active.';
+        var cleanUrl = window.location.pathname + (window.location.hash || '');
+        window.history.replaceState(null, '', cleanUrl);
+        return true;
+      })
+      .catch(function (err) {
+        els.upgrade.className = 'banner error';
+        els.upgrade.textContent = 'Upgrade verification failed: ' + err.message;
+        return false;
+      });
+  }
+
+  function init() {
+    var savedEmail = '';
+    try { savedEmail = clean(localStorage.getItem(EMAIL_KEY)); } catch (e) { /* ignore */ }
+    if (savedEmail) els.email.value = savedEmail;
+    updateCheckoutLinks(savedEmail);
+    verifyUpgrade().then(function () {
+      var email = emailValue();
+      if (email) { loadUsage(); loadForms(); }
+    });
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
