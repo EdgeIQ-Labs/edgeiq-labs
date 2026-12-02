@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>CISA's Weekend Hit List: Two Exploited Flaws, Deadlines December 3 and 14 — EdgeIQ Labs</title>
+  <meta name="description" content="CISA added Rejetto HFS (CVE-2026-61500, CVSS 9.3) and TYPO3 (CVE-2026-125160) to the Known Exploited Vulnerabilities catalog on November 30. One is already being used as a relay to attack Check Point servers. What to check if you run either."/>
+  <meta property="og:title" content="CISA's Weekend Hit List: Two Exploited Flaws, Deadlines December 3 and 14"/>
+  <meta property="og:description" content="Rejetto HFS CVE-2026-61500 lets attackers forge admin cookies and run code. Attackers are turning compromised boxes into relays. TYPO3 CVE-2026-125160 is reachable without authentication. Patch both."/>
+  <meta property="og:type" content="article"/><meta property="og:url" content="https://edgeiqlabs.com/blog/cisa-kev-rejetto-hfs-typo3-december-2026.html"/>
+  <meta property="og:image" content="https://edgeiqlabs.com/og-preview.png"/>
+  <link rel="canonical" href="https://edgeiqlabs.com/blog/cisa-kev-rejetto-hfs-typo3-december-2026.html"/>
+  <link rel="icon" type="image/png" href="/favicon.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"CISA's Weekend Hit List: Two Exploited Flaws, Deadlines December 3 and 14","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Organization","name":"EdgeIQ Labs"},"publisher":{"@type":"Organization","name":"EdgeIQ Labs"}}</script>
+  <link rel="stylesheet" href="/css/design-system.css?v=10"/>
+  <style>
+    .prose h2{font-size:1.35rem;font-weight:700;margin:40px 0 14px;color:var(--text);}
+    .prose h3{font-size:1.1rem;font-weight:700;margin:28px 0 10px;color:var(--text);}
+    .prose p{margin-bottom:18px;color:var(--muted);}
+    .prose ul,.prose ol{margin:0 0 18px 24px;color:var(--muted);}
+    .prose li{margin-bottom:8px;}
+    .prose strong{color:var(--text);}
+    .prose a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s;}
+    .prose a:hover{border-bottom-color:var(--accent);}
+    .callout{background:var(--card2);border-left:3px solid var(--accent);padding:16px 20px;border-radius:0 8px 8px 0;margin:24px 0;font-size:0.92rem;}
+    .callout.warn{border-left-color:#f97316;}
+    .cta-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;margin:40px 0;text-align:center;}
+    .cta-box h3{margin:0 0 10px;font-size:1.2rem;}
+    .cta-box p{margin:0 0 18px;color:var(--muted);font-size:0.92rem;}
+    .btn{display:inline-block;background:var(--accent);color:#071018 !important;font-weight:700;padding:12px 24px;border-radius:8px;text-decoration:none;transition:transform .15s,filter .15s;}
+    .btn:hover{transform:translateY(-1px);filter:brightness(1.1);}
+    .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+    .tag{background:#1a2535;color:var(--accent);font-size:0.75rem;font-weight:600;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.04em;}
+    .tag.red{color:#ff6b6b;background:#1f1010;}
+    .hero{padding:56px 0 36px;}
+    h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;line-height:1.2;margin-bottom:16px;}
+    .meta{color:var(--muted);font-size:0.88rem;margin-bottom:32px;}
+    code{background:#0d1420;border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:0.88em;}
+  </style>
+<style>.nav-hamburger{display:none!important}@media(max-width:768px){.nav-hamburger{display:flex!important}}</style>
+</head>
+<body data-theme="dark">
+
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo-img" src="/logo-edgeiq-selected.png" alt="EdgeIQ Labs logo" />
+      <div class="nav-wordmark">
+        <div class="nav-brand-name">Edge<span>IQ</span> Labs</div>
+        <div class="nav-brand-tag">Cybersecurity · Hosting</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="/tools/">Free Tools</a>
+      <a href="/tools/">Dev Tools</a>
+      <a href="/compliance/">Compliance</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/blog/">Blog</a>
+      <a href="/pricing/" class="nav-cta">Get Protected</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<div class="container container--narrow">
+  <div class="hero">
+    <div class="tag-row">
+      <span class="tag red">Active Exploit</span>
+      <span class="tag">CISA KEV</span>
+      <span class="tag">Infrastructure</span>
+    </div>
+    <h1>CISA's Weekend Hit List: Two Exploited Flaws, Deadlines December 3 and 14</h1>
+    <div class="meta">
+      <span>December 2, 2026</span>
+      <span>·</span>
+      <span>9 min read</span>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>CISA added two entries to the Known Exploited Vulnerabilities catalog on November 30. Federal civilian agencies have until December 3 to fix the first one and December 14 for the second. The rest of us do not get a deadline, but the attackers do not care what calendar you follow. Both flaws are being used in active campaigns right now, and one of them has already been turned into infrastructure for hitting other targets.</p>
+
+    <h2>Rejetto HFS: your file server becomes someone else's weapon</h2>
+
+    <p>CVE-2026-61500 affects Rejetto HTTP File Server, a free Windows file sharing tool that small shops and homelabs have been spinning up for years. Versions 3.0.0 through 3.2.0 are vulnerable. The bug is a weak pseudo-random number generator in the login response. An unauthenticated attacker can use predictable values to recover the session-cookie signing key, forge an administrator cookie, and execute arbitrary code through the <code>server_code</code> configuration feature. CVSS v4 score is 9.3.</p>
+
+    <p>The fix shipped in version 3.2.1 back in July. That is five months ago. The patch exists and has existed for a while, but the install base has not caught up. More than 900 internet-exposed HFS instances were reported at the time of CISA's advisory, and plenty of them are running versions from 2024 or earlier because nobody updated a free tool they set up once and forgot about.</p>
+
+    <div class="callout warn">
+      <strong>This is not theoretical.</strong> GreyNoise tracks a group it calls GT13 that used AI-driven offensive tooling to compromise an HFS server via this exact flaw, then turned it into a relay. Between October 17 and November 2, they hit 24 Check Point Security Management servers at 22 organizations through that relay. The HFS bug does not affect Check Point software directly. The compromised HFS box became the jump point.
+    </div>
+
+    <p>That distinction matters. Your server is not just your problem anymore. A compromised box with outbound access is worth more to an attacker as infrastructure than for whatever files sit on it. You might not have data worth stealing, but you have an IP address and an open port, and that is enough to make you part of someone else's campaign.</p>
+
+    <h2>TYPO3: reachable without authentication</h2>
+
+    <p>CVE-2026-125160 affects TYPO3, a CMS used by universities, corporations, and larger organizations. CISA's entry describes it as reachable remotely with no authentication required. Public technical detail is thinner than the HFS flaw, but the remediation deadline is December 14 and the exploitation status is confirmed. If you run TYPO3, check your version against the vendor advisory and patch. If you manage multiple sites and are not sure which ones use it, this is a good week to inventory.</p>
+
+    <h2>The small business angle nobody talks about</h2>
+
+    <p>HFS is the kind of thing a small office spins up temporarily in 2019 to share files with a contractor and never touches again. It sits on port 80 with an admin panel facing the internet because nobody thought to put it behind a VPN or reverse proxy. Free tools with web interfaces are exactly what automated scanners sweep for, and they find them reliably because the install base does not retire them.</p>
+
+    <p>The honest assessment is that most small businesses are not targeted for their data. They are targeted for their footprint. An exposed admin panel on a forgotten server is a low-effort entry point, and once inside, the attacker decides whether your value is as a victim or as a relay. Both outcomes are bad, but only one shows up in breach notification letters.</p>
+
+    <p>This is also why monitoring outbound traffic matters as much as monitoring inbound. A compromised relay box talks to its masters. If your SIEM or firewall logs show a file server making connections to unfamiliar external hosts at odd hours, that is the signal. The inbound exploit was quiet. The outbound callback is where you catch it.</p>
+
+    <h2>What to do today</h2>
+
+    <ul>
+      <li><strong>Find out if you run HFS or TYPO3.</strong> Our <a href="/tools/">free scanners</a> map exposed admin panels and open ports. If you run either, note the version.</li>
+      <li><strong>HFS:</strong> upgrade to 3.2.1 or later. If the tool is no longer needed, take it offline entirely. Do not leave a free file server on a public URL "just in case."</li>
+      <li><strong>TYPo3:</strong> apply the vendor patch before December 14. Verify the update landed rather than trusting auto-update status.</li>
+      <li><strong>Put file sharing behind authentication.</strong> VPN, reverse proxy with SSO, or zero-trust tunnel. Naked admin panels on port 80 are a liability regardless of the software.</li>
+      <li><strong>Watch outbound traffic.</strong> Wazuh SIEM or equivalent should flag unexpected external connections from internal servers. A relay announces itself if you are listening.</li>
+      <li><strong>Rotate credentials on any box that ran a vulnerable version,</strong> even after patching. Assume the signing key was recovered and sessions may still be valid.</li>
+    </ul>
+
+    <div class="cta-box">
+      <h3>Isolated hosting and real monitoring</h3>
+      <p>EdgeIQ VPS plans start at $4/mo on isolated infrastructure, so a compromised service does not share a host with everything else you run. Wazuh SIEM catches the outbound callback a relay makes after exploitation. Bot hosting starts at $5/mo for automation you control end to end. Our <a href="/tools/">free scanners</a> find the exposed admin panels you forgot about before the scanners do.</p>
+      <a href="/vps/" class="btn btn-primary">See VPS Plans →</a>
+    </div>
+
+    <h2>The honest summary</h2>
+
+    <p>CISA flagged two actively exploited flaws over the weekend. Rejetto HFS has had a fix since July and is still being used as attack infrastructure because the install base did not update. TYPO3 is reachable without authentication and has a December 14 deadline. Neither requires sophisticated access to exploit. Patch what you run, retire what you do not need, and treat outbound traffic monitoring as the layer that catches what inbound defenses miss.</p>
+  </div>
+
+  <!-- Newsletter Signup -->
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;text-align:center;margin:48px auto;max-width:580px;">
+    <h3 style="font-size:1.1rem;margin-bottom:8px;">📬 Security Intelligence, In Your Inbox</h3>
+    <p style="color:var(--muted);font-size:0.88rem;margin-bottom:16px;">CVE alerts, attack breakdowns, and practical guides. No fluff, unsubscribe anytime.</p>
+    <form id="nlf2" style="display:flex;gap:10px;max-width:480px;margin:0 auto 12px;">
+      <input type="email" placeholder="your@email.com" required style="flex:1;background:#0d1420;border:1px solid #233142;border-radius:10px;color:#e2e8f0;padding:11px 14px;font-size:0.95rem;outline:none;">
+      <button type="submit" style="white-space:nowrap;background:#3dd9ff;color:#071018;border:none;border-radius:10px;padding:11px 18px;font-size:0.95rem;font-weight:700;cursor:pointer;">Subscribe →</button>
+    </form>
+    <p id="nlok2" style="display:none;color:#3de19e;font-weight:600;margin:8px 0 0;">✓ Subscribed — check your inbox to confirm.</p>
+    <script>(function(){var f=document.getElementById('nlf2');f.addEventListener('submit',function(e){e.preventDefault();var em=f.querySelector('input').value.trim();if(!em||em.indexOf('@')<0)return;var b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';var done=function(){f.style.display='none';document.getElementById('nlok2').style.display='block';};fetch('https://edgeiqlabs.substack.com/api/v1/free',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,first_url:location.href,current_url:location.href})}).then(done,done);});})();</script>
+    <p style="color:var(--muted);font-size:0.78rem;margin-top:8px;margin-bottom:0;">Free forever. No spam. Unsubscribe anytime.</p>
+  </div>
+
+  <!-- Giscus Comments -->
+  <div class="giscus-section" style="max-width:980px;width:100%;margin:48px auto 0;padding:0 20px;box-sizing:border-box;">
+    <style>.giscus-section iframe{width:100%!important;min-width:100%!important;max-width:100%!important;display:block;}</style>
+    <h3 style="font-size:1.2rem;margin-bottom:16px;">💬 Discussion</h3>
+    <script src="https://giscus.app/client.js"
+      data-repo="EdgeIQ-Labs/community"
+      data-repo-id="R_kgDOVgPP9A"
+      data-category="General"
+      data-category-id="DIC_kwDOVgPP9M4DKORE"
+      data-mapping="pathname"
+      data-strict="0"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="bottom"
+      data-theme="dark"
+      data-lang="en"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async>
+    </script>
+  </div>
+
+  <div style="text-align:center;padding:24px 0 48px;color:var(--muted);font-size:0.82rem;">
+    <a href="/blog/" style="color:var(--accent);text-decoration:none;">← Back to Blog</a>
+  </div>
+</div>
+
+<script>
+document.querySelector('.nav__hamburger').addEventListener('click', function() {
+  document.querySelector('.nav__links').classList.toggle('open');
+});
+</script>
+</body>
+</html>
