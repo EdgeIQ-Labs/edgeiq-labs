@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Thousands of Servers, No ETA: What the Netgain Ransomware Attack Means When It's Your Host — EdgeIQ Labs</title>
+  <meta name="description" content="A ransomware attack forced hosting provider Netgain to take data centers offline and rebuild domain controllers before restoring anything. Customers got no timeline. Five questions to ask your host before it's you."/>
+  <meta property="og:title" content="Thousands of Servers, No ETA: What the Netgain Ransomware Attack Means"/>
+  <meta property="og:description" content="Netgain's data centers went dark over the weekend after a ransomware attack. Rebuild the domain controllers, scan every server, then restart. What small businesses should ask their hosting provider right now."/>
+  <meta property="og:type" content="article"/><meta property="og:url" content="https://edgeiqlabs.com/blog/netgain-ransomware-hosting-outage.html"/>
+  <meta property="og:image" content="https://edgeiqlabs.com/og-preview.png"/>
+  <link rel="canonical" href="https://edgeiqlabs.com/blog/netgain-ransomware-hosting-outage.html"/>
+  <link rel="icon" type="image/png" href="/favicon.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Thousands of Servers, No ETA: What the Netgain Ransomware Attack Means When It's Your Host","datePublished":"2026-12-07","dateModified":"2026-12-07","author":{"@type":"Organization","name":"EdgeIQ Labs"},"publisher":{"@type":"Organization","name":"EdgeIQ Labs"}}</script>
+  <link rel="stylesheet" href="/css/design-system.css?v=10"/>
+  <style>
+    .prose h2{font-size:1.35rem;font-weight:700;margin:40px 0 14px;color:var(--text);}
+    .prose h3{font-size:1.1rem;font-weight:700;margin:28px 0 10px;color:var(--text);}
+    .prose p{margin-bottom:18px;color:var(--muted);}
+    .prose ul,.prose ol{margin:0 0 18px 24px;color:var(--muted);}
+    .prose li{margin-bottom:8px;}
+    .prose strong{color:var(--text);}
+    .prose a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s;}
+    .prose a:hover{border-bottom-color:var(--accent);}
+    .callout{background:var(--card2);border-left:3px solid var(--accent);padding:16px 20px;border-radius:0 8px 8px 0;margin:24px 0;font-size:0.92rem;}
+    .callout.warn{border-left-color:#f97316;}
+    .cta-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;margin:40px 0;text-align:center;}
+    .cta-box h3{margin:0 0 10px;font-size:1.2rem;}
+    .cta-box p{margin:0 0 18px;color:var(--muted);font-size:0.92rem;}
+    .btn{display:inline-block;background:var(--accent);color:#071018 !important;font-weight:700;padding:12px 24px;border-radius:8px;text-decoration:none;transition:transform .15s,filter .15s;}
+    .btn:hover{transform:translateY(-1px);filter:brightness(1.1);}
+    .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+    .tag{background:#1a2535;color:var(--accent);font-size:0.75rem;font-weight:600;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.04em;}
+    .tag.red{color:#ff6b6b;background:#1f1010;}
+    .hero{padding:56px 0 36px;}
+    h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;line-height:1.2;margin-bottom:16px;}
+    .meta{color:var(--muted);font-size:0.88rem;margin-bottom:32px;}
+    code{background:#0d1420;border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:0.88em;}
+  </style>
+<style>.nav-hamburger{display:none!important}@media(max-width:768px){.nav-hamburger{display:flex!important}}</style>
+</head>
+<body data-theme="dark">
+
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo-img" src="/logo-edgeiq-selected.png" alt="EdgeIQ Labs logo" />
+      <div class="nav-wordmark">
+        <div class="nav-brand-name">Edge<span>IQ</span> Labs</div>
+        <div class="nav-brand-tag">Cybersecurity · Hosting</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="/tools/">Free Tools</a>
+      <a href="/tools/">Dev Tools</a>
+      <a href="/compliance/">Compliance</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/blog/">Blog</a>
+      <a href="/pricing/" class="nav-cta">Get Protected</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<div class="container container--narrow">
+  <div class="hero">
+    <div class="tag-row">
+      <span class="tag red">Ransomware</span>
+      <span class="tag">Hosting</span>
+      <span class="tag">Business Continuity</span>
+    </div>
+    <h1>Thousands of Servers, No ETA: What the Netgain Ransomware Attack Means When It's Your Host</h1>
+    <div class="meta">
+      <span>December 7, 2026</span>
+      <span>·</span>
+      <span>9 min read</span>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>Netgain Technologies is a managed hosting and IT provider out of St. Cloud, Minnesota. Some time in late November, ransomware got in. Customers didn't hear about it until December 4, when emails went out warning of "system outages or slowdowns." The December 5 message dropped the polite phrasing: as a protective measure, Netgain had taken "a number of our data centers offline," and staff were working around the clock to contain the threat and restore services.</p>
+
+    <p>No ETA. No count of affected servers in the official messages. One of Netgain's own customers, Crystal Practice Management, which sells office software to optometry practices, relayed the news to its own customers: thousands of Netgain servers were hit, recovery was underway, and nobody could say when things would be back.</p>
+
+    <p>Think about that chain for a second. A ransomware crew hits a hosting provider. The provider shuts down data centers to rebuild. Now a clinic that schedules eye appointments can't reach its software, and the clinic's patients get told by their software vendor that the problem is three layers away in someone else's building. That's the modern supply chain attack. No zero-day required, just a shared dependency and a bad week.</p>
+
+    <h2>Why the Recovery Takes So Long</h2>
+
+    <p>Reports from customers say Netgain's recovery starts with rebuilding domain controllers before anything else comes back up, then network-wide scans, then malware scans on individual servers. More than 60 staff are on it around the clock. Still no restoration date.</p>
+
+    <p>That order of operations tells you how deep the compromise went. When a host rebuilds its domain controllers first, it means the identity fabric of the environment can't be trusted. You can't just restore from backup and declare victory. Restore what, exactly, when the systems that authenticate every other system were the ones the attacker stood in? Every server that comes back online has to be proven clean, individually, which is why "a few days" becomes "when it's done."</p>
+
+    <p>Hosting providers are attractive targets precisely because of this math. One intrusion, thousands of customers. The attacker's leverage multiplies without any extra work, and the provider's incident response becomes thousands of simultaneous outages that it didn't cause and can't fully explain.</p>
+
+    <p>This isn't hypothetical or new. Equinix disclosed an incident affecting its internal systems two months ago. CyrusOne's 2019 ransomware attack ended up affecting six customers' workloads. In Jackson, Mississippi, local news reported a regional host ending a 15-year customer relationship right after an attack, though only the customer's side of that story is public. Under pressure, providers make choices their customers don't get a vote in.</p>
+
+    <div class="callout warn">
+      <strong>"Managed" does not mean "protected."</strong> It means someone else administers the systems. The same person who administers them also decides when they go offline, what gets rebuilt first, and which customers get restored first. If your business runs entirely on infrastructure where you have no say in any of those decisions, you are one incident away from finding out where you fall in the restore order.
+    </div>
+
+    <h2>Five Questions for Your Host This Week</h2>
+
+    <p>You can't stop your provider from getting hit. You can know, right now, what happens to your data when they do. These are the questions, and vague answers are answers.</p>
+
+    <ul>
+      <li><strong>Where are my backups, and can I reach them without you?</strong> If your only backups live inside the environment that just went offline, you don't have backups. You have a hope. Ask for an export path that lands somewhere you control: object storage, a separate account, a box in your office.</li>
+      <li><strong>Have you restored from backups in the last 12 months, on purpose?</strong> Untested backups are a rumor. A provider that runs scheduled restore tests can tell you the last date and how long it took. One that says "we're confident in our backup process" has not tested its backup process.</li>
+      <li><strong>What's your stated RTO, and what did the last real incident do to it?</strong> Recovery time objectives sound great in the sales deck. Ask what the number was during their most recent disruption, whatever caused it.</li>
+      <li><strong>Who can log into my environment, and do I get alerted when they do?</strong> Providers need admin access to do their jobs. You should still have visibility into privileged logins on your own systems, and you should be able to name every account with that access.</li>
+      <li><strong>How do I get my data out if I leave?</strong> Not if you're angry. If the company is reorganizing, gets acquired, or decides your tier isn't worth serving. The export format, the timeline, the cost. Ask before you need the answer.</li>
+    </ul>
+
+    <p>None of these questions are hostile. Any provider worth using answers them in an afternoon, because they've been asked before by customers who lived through a Netgain-style weekend.</p>
+
+    <h2>The Exit Path You Build Anyway</h2>
+
+    <p>The cheapest insurance here is boring: a scheduled export of your critical data to somewhere your provider doesn't control. Database dumps, file syncs, DNS zone files, configuration. A nightly cron job with <code>rclone</code> or <code>mysqldump</code> and a retention policy is thirty lines of code and one cron entry.</p>
+
+    <p>This is also the argument for keeping a small slice of infrastructure on hardware you have real control over. A $4/mo VPS with your backups, your monitoring, and your DNS config means that when your primary host goes dark, the parts of your business that need to keep running have somewhere to stand. The point isn't to distrust your host. It's to not bet everything on one organization's incident response being faster than the attacker's encryption.</p>
+
+    <div class="cta-box">
+      <h3>Build the Exit Path Before You Need It</h3>
+      <p>EdgeIQ VPS plans start at $4/mo: a dedicated box with root access for backups, monitoring, and anything you can't afford to lose with a provider's data center. Bot hosting runs at $5/mo for services that must stay up around the clock. Our free scanner tools check your DNS, DMARC, and subdomain exposure today, and Wazuh SIEM on your own instance catches the logins you'd otherwise never see. Redundancy you control beats promises you don't.</p>
+      <a href="/pricing/" class="btn btn-primary">Get a VPS →</a>
+    </div>
+
+    <p>Netgain's customers will come back online. Domain controllers will be rebuilt, servers scanned, services restored in whatever order the incident response team decides. For some of them, the outage will be a bad weekend. For the optometry practices that couldn't pull up patient records, it was canceled appointments and angry phone calls they'll remember.</p>
+
+    <p>The lesson isn't to hoard your data in a bunker. It's to always know where your exit is, what your restore actually costs, and which of your provider's answers you'd want in writing before the email arrives telling you your data centers are offline.</p>
+  </div>
+
+  <!-- Newsletter Signup -->
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;text-align:center;margin:48px auto;max-width:580px;">
+    <h3 style="font-size:1.1rem;margin-bottom:8px;">📬 Security Intelligence, In Your Inbox</h3>
+    <p style="color:var(--muted);font-size:0.88rem;margin-bottom:16px;">CVE alerts, attack breakdowns, and practical guides. No fluff, unsubscribe anytime.</p>
+    <form id="nlf3" style="display:flex;gap:10px;max-width:480px;margin:0 auto 12px;">
+      <input type="email" placeholder="your@email.com" required style="flex:1;background:#0d1420;border:1px solid #233142;border-radius:10px;color:#e2e8f0;padding:11px 14px;font-size:0.95rem;outline:none;">
+      <button type="submit" style="white-space:nowrap;background:#3dd9ff;color:#071018;border:none;border-radius:10px;padding:11px 18px;font-size:0.95rem;font-weight:700;cursor:pointer;">Subscribe →</button>
+    </form>
+    <p id="nlok3" style="display:none;color:#3de19e;font-weight:600;margin:8px 0 0;">✓ Subscribed — check your inbox to confirm.</p>
+    <script>(function(){var f=document.getElementById('nlf3');f.addEventListener('submit',function(e){e.preventDefault();var em=f.querySelector('input').value.trim();if(!em||em.indexOf('@')<0)return;var b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';var done=function(){f.style.display='none';document.getElementById('nlok3').style.display='block';};fetch('https://edgeiqlabs.substack.com/api/v1/free',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,first_url:location.href,current_url:location.href})}).then(done,done);});})();</script>
+    <p style="color:var(--muted);font-size:0.78rem;margin-top:8px;margin-bottom:0;">Free forever. No spam. Unsubscribe anytime.</p>
+  </div>
+
+  <!-- Giscus Comments -->
+  <div class="giscus-section" style="max-width:980px;width:100%;margin:48px auto 0;padding:0 20px;box-sizing:border-box;">
+    <style>.giscus-section iframe{width:100%!important;min-width:100%!important;max-width:100%!important;display:block;}</style>
+    <h3 style="font-size:1.2rem;margin-bottom:16px;">💬 Discussion</h3>
+    <script src="https://giscus.app/client.js"
+      data-repo="EdgeIQ-Labs/community"
+      data-repo-id="R_kgDOVgPP9A"
+      data-category="General"
+      data-category-id="DIC_kwDOVgPP9M4DKORE"
+      data-mapping="pathname"
+      data-strict="0"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="bottom"
+      data-theme="dark"
+      data-lang="en"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async>
+    </script>
+  </div>
+
+  <div style="text-align:center;padding:24px 0 48px;color:var(--muted);font-size:0.82rem;">
+    <a href="/blog/" style="color:var(--accent);text-decoration:none;">← Back to Blog</a>
+  </div>
+</div>
+
+<script>
+document.querySelector('.nav__hamburger').addEventListener('click', function() {
+  document.querySelector('.nav__links').classList.toggle('open');
+});
+</script>
+</body>
+</html>

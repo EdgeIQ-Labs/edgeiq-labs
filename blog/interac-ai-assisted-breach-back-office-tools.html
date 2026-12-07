@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Interac Says an AI-Assisted Attack Hit Its Back-Office Tools. Your Admin Portals Are the Entry Point. — EdgeIQ Labs</title>
+  <meta name="description" content="Interac disclosed on December 5 that attackers using AI-assisted methods reached administrative reporting portals on November 23. Fewer than 8,000 people affected, payments untouched. Why 'non-critical' systems are still the front door."/>
+  <meta property="og:title" content="Interac Says an AI-Assisted Attack Hit Its Back-Office Tools"/>
+  <meta property="og:description" content="A fraud reporting portal and an SSO login were the doors into Interac's admin systems. Detection to disclosure took 12 days, and a newspaper beat the company to the story. What that means for your own admin portals."/>
+  <meta property="og:type" content="article"/><meta property="og:url" content="https://edgeiqlabs.com/blog/interac-ai-assisted-breach-back-office-tools.html"/>
+  <meta property="og:image" content="https://edgeiqlabs.com/og-preview.png"/>
+  <link rel="canonical" href="https://edgeiqlabs.com/blog/interac-ai-assisted-breach-back-office-tools.html"/>
+  <link rel="icon" type="image/png" href="/favicon.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Interac Says an AI-Assisted Attack Hit Its Back-Office Tools. Your Admin Portals Are the Entry Point.","datePublished":"2026-12-07","dateModified":"2026-12-07","author":{"@type":"Organization","name":"EdgeIQ Labs"},"publisher":{"@type":"Organization","name":"EdgeIQ Labs"}}</script>
+  <link rel="stylesheet" href="/css/design-system.css?v=10"/>
+  <style>
+    .prose h2{font-size:1.35rem;font-weight:700;margin:40px 0 14px;color:var(--text);}
+    .prose h3{font-size:1.1rem;font-weight:700;margin:28px 0 10px;color:var(--text);}
+    .prose p{margin-bottom:18px;color:var(--muted);}
+    .prose ul,.prose ol{margin:0 0 18px 24px;color:var(--muted);}
+    .prose li{margin-bottom:8px;}
+    .prose strong{color:var(--text);}
+    .prose a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s;}
+    .prose a:hover{border-bottom-color:var(--accent);}
+    .callout{background:var(--card2);border-left:3px solid var(--accent);padding:16px 20px;border-radius:0 8px 8px 0;margin:24px 0;font-size:0.92rem;}
+    .callout.warn{border-left-color:#f97316;}
+    .cta-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;margin:40px 0;text-align:center;}
+    .cta-box h3{margin:0 0 10px;font-size:1.2rem;}
+    .cta-box p{margin:0 0 18px;color:var(--muted);font-size:0.92rem;}
+    .btn{display:inline-block;background:var(--accent);color:#071018 !important;font-weight:700;padding:12px 24px;border-radius:8px;text-decoration:none;transition:transform .15s,filter .15s;}
+    .btn:hover{transform:translateY(-1px);filter:brightness(1.1);}
+    .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+    .tag{background:#1a2535;color:var(--accent);font-size:0.75rem;font-weight:600;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.04em;}
+    .tag.red{color:#ff6b6b;background:#1f1010;}
+    .hero{padding:56px 0 36px;}
+    h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;line-height:1.2;margin-bottom:16px;}
+    .meta{color:var(--muted);font-size:0.88rem;margin-bottom:32px;}
+    code{background:#0d1420;border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:0.88em;}
+  </style>
+<style>.nav-hamburger{display:none!important}@media(max-width:768px){.nav-hamburger{display:flex!important}}</style>
+</head>
+<body data-theme="dark">
+
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo-img" src="/logo-edgeiq-selected.png" alt="EdgeIQ Labs logo" />
+      <div class="nav-wordmark">
+        <div class="nav-brand-name">Edge<span>IQ</span> Labs</div>
+        <div class="nav-brand-tag">Cybersecurity · Hosting</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="/tools/">Free Tools</a>
+      <a href="/tools/">Dev Tools</a>
+      <a href="/compliance/">Compliance</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/blog/">Blog</a>
+      <a href="/pricing/" class="nav-cta">Get Protected</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<div class="container container--narrow">
+  <div class="hero">
+    <div class="tag-row">
+      <span class="tag red">Data Breach</span>
+      <span class="tag">Payments</span>
+      <span class="tag">Admin Access</span>
+    </div>
+    <h1>Interac Says an AI-Assisted Attack Hit Its Back-Office Tools. Your Admin Portals Are the Entry Point.</h1>
+    <div class="meta">
+      <span>December 7, 2026</span>
+      <span>·</span>
+      <span>8 min read</span>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>Interac published a data security disclosure on Saturday, December 5. An unauthorized party using what the company calls "AI-assisted methods" got into administrative reporting tools. Detection was November 23. Containment took 24 hours, confirmed by an outside cybersecurity firm. The payment networks, Interac Debit, e-Transfer, Verified, the Real-Time Rail, all of it was untouched.</p>
+
+    <p>The exposed data is small by 2026 standards: fewer than 3,600 customers of member financial institutions and fewer than 4,300 employees. Names, email addresses, and some payment card numbers that weren't linked to a name and lacked the data needed to complete a purchase. Interac's chief governance, risk and compliance officer said Canadians should keep using the services as normal.</p>
+
+    <p>By the standards of a payments network, this is a footnote. Here's why it isn't one.</p>
+
+    <h2>The Doors Were the Boring Ones</h2>
+
+    <p>Interac's own statement describes the compromised systems as "non-critical administrative reporting tools" used for routine back-office work. The Globe and Mail, which pushed the company to publish early rather than wait until Monday, got more specific: a client-facing fraud alert system used for fraud reporting, operational support, and certificate-related requests, plus a single sign-on portal that authorized users employ to reach Interac information and documents.</p>
+
+    <p>Read that list again. Not the payment switch. Not the verification infrastructure. A fraud reporting portal and an SSO login. Two doors that exist to help people do their jobs, maintained by whichever team was assigned them, and never the subject of a board-level security review because they aren't "critical."</p>
+
+    <p>This is the pattern that shows up in breach after breach. The crown jewels get guarded. The side entrances get a default configuration and a sticky note. Interac isn't uniquely careless here. It's representative. Ask any incident responder which system was the entry point and the answer is rarely the database everyone worries about. It's a reporting tool, a staging server, a vendor portal, or an SSO account with more permissions than the person who owns it realizes.</p>
+
+    <div class="callout warn">
+      <strong>The audit worth doing today:</strong> List every web portal your team logs into that touches customer or employee data. Payroll, your payment processor's dashboard, booking systems, the IT vendor's remote access, your accountant's file share. For each one: who has an account, is MFA on it, and does that person still work here? Old accounts on side-door portals are the cheapest entry point there is.
+    </div>
+
+    <h2>What "AI-Assisted" Probably Means (and Doesn't)</h2>
+
+    <p>Interac used the phrase "AI-assisted methods" without naming a tool, a model, or a technique. The company hasn't identified a threat actor either. So treat the label as a hint, not a diagnosis. It could mean AI-generated phishing that got past help desk vetting. It could mean automated credential testing at a scale that used to need a team of people. It could mean an attacker using an agent to enumerate the reporting portal faster than a human would.</p>
+
+    <p>What the broader data says is that speed is the story of 2026. IBM X-Force's 2026 count put vulnerability exploitation at 40% of all incidents, overtaking phishing as the top attack vector for the first time. Mandiant documented threat actors deploying crypto miners within 48 hours of a vulnerability disclosure. CrowdStrike recorded a 42% rise in zero-day exploitation before public disclosure. The kill chain from "something exists" to "someone is inside" now fits inside a single work week, and increasingly inside a single day.</p>
+
+    <p>When companies say AI-assisted, what they usually mean is that the boring parts of an attack got faster. That's the part that hurts defenders. You were never outmatched on the clever parts. You were outmatched on the volume of password guesses, the number of phishing variants, the sheer count of portals someone probed before finding the one with a weak login.</p>
+
+    <h2>The Disclosure Timeline Is Its Own Lesson</h2>
+
+    <p>Detection on November 23. Public disclosure on December 5. Twelve days. And the statement only appeared when it did because the Globe and Mail had started asking questions; Interac had planned to publish the following Monday.</p>
+
+    <p>Twelve days is fast for a large organization. It's also long enough for your customers to hear about the incident from a journalist before they hear it from you. If you're running a small business, you don't have a communications department to stage-manage the sequence. You have a choice: tell affected people promptly, with specifics, or let them find out through someone who has every incentive to make it sound worse than it is.</p>
+
+    <p>There's a practical edge to early disclosure too. The people whose data was exposed can start watching for phishing while the story is still fresh in their minds, rather than three weeks later when the follow-up email looks like spam.</p>
+
+    <h2>Your Version of This Incident</h2>
+
+    <p>You don't run a payments network. The equivalent incident at your company looks like this: someone gets into the reporting tool your staff uses to export customer lists, or the portal your bookkeeper uses, or the admin panel behind your website. No alarms go off because the tool is designed to be accessed from anywhere. The data that walks out is names, emails, and enough detail to make phishing credible.</p>
+
+    <ul>
+      <li><strong>MFA everything with a login page.</strong> Prioritize portals that hold customer or employee records. SMS codes beat nothing, but an authenticator app or a security key beats SMS, especially against automated guessing.</li>
+      <li><strong>Retire accounts when people leave.</strong> Shared logins for "the reporting tool" are how a departed contractor's compromised laptop becomes your incident.</li>
+      <li><strong>Turn on login alerts for admin portals.</strong> Most SaaS tools can email you on new device logins. It takes five minutes per tool and it's the cheapest detection you'll ever buy.</li>
+      <li><strong>Ask your vendors their disclosure timeline.</strong> Interac took 12 days and got scooped. If your payroll or payment vendor had an incident tomorrow, how long until you knew? Write it into the contract, not the sales call.</li>
+      <li><strong>Watch for credential stuffing.</strong> If a portal of yours sees a spike of failed logins from unfamiliar geography, that's the AI-assisted volume part of the attack landing on your side door.</li>
+    </ul>
+
+    <div class="cta-box">
+      <h3>See the Login Attempts You're Missing</h3>
+      <p>Wazuh SIEM collects authentication events from your servers and applications and flags the brute-force spikes and impossible-travel logins that portals quietly log and never mention. Run it on an EdgeIQ VPS starting at $4/mo, keep anything long-running on our bot hosting at $5/mo, or start with the free scanner tools to see what's already exposed. Detection is cheaper than twelve days of not knowing.</p>
+      <a href="/pricing/" class="btn btn-primary">See the Plans →</a>
+    </div>
+
+    <p>Interac did several things right: contained in 24 hours, independent verification, a clear list of what wasn't affected. The company also spent twelve days deciding whether to tell people, and only moved because a reporter called.</p>
+
+    <p>Don't be the organization that finds out its side door was open because someone else wrote about it first. Go check which portals your team logs into. The boring ones are the ones that matter.</p>
+  </div>
+
+  <!-- Newsletter Signup -->
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;text-align:center;margin:48px auto;max-width:580px;">
+    <h3 style="font-size:1.1rem;margin-bottom:8px;">📬 Security Intelligence, In Your Inbox</h3>
+    <p style="color:var(--muted);font-size:0.88rem;margin-bottom:16px;">CVE alerts, attack breakdowns, and practical guides. No fluff, unsubscribe anytime.</p>
+    <form id="nlf3" style="display:flex;gap:10px;max-width:480px;margin:0 auto 12px;">
+      <input type="email" placeholder="your@email.com" required style="flex:1;background:#0d1420;border:1px solid #233142;border-radius:10px;color:#e2e8f0;padding:11px 14px;font-size:0.95rem;outline:none;">
+      <button type="submit" style="white-space:nowrap;background:#3dd9ff;color:#071018;border:none;border-radius:10px;padding:11px 18px;font-size:0.95rem;font-weight:700;cursor:pointer;">Subscribe →</button>
+    </form>
+    <p id="nlok3" style="display:none;color:#3de19e;font-weight:600;margin:8px 0 0;">✓ Subscribed — check your inbox to confirm.</p>
+    <script>(function(){var f=document.getElementById('nlf3');f.addEventListener('submit',function(e){e.preventDefault();var em=f.querySelector('input').value.trim();if(!em||em.indexOf('@')<0)return;var b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';var done=function(){f.style.display='none';document.getElementById('nlok3').style.display='block';};fetch('https://edgeiqlabs.substack.com/api/v1/free',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,first_url:location.href,current_url:location.href})}).then(done,done);});})();</script>
+    <p style="color:var(--muted);font-size:0.78rem;margin-top:8px;margin-bottom:0;">Free forever. No spam. Unsubscribe anytime.</p>
+  </div>
+
+  <!-- Giscus Comments -->
+  <div class="giscus-section" style="max-width:980px;width:100%;margin:48px auto 0;padding:0 20px;box-sizing:border-box;">
+    <style>.giscus-section iframe{width:100%!important;min-width:100%!important;max-width:100%!important;display:block;}</style>
+    <h3 style="font-size:1.2rem;margin-bottom:16px;">💬 Discussion</h3>
+    <script src="https://giscus.app/client.js"
+      data-repo="EdgeIQ-Labs/community"
+      data-repo-id="R_kgDOVgPP9A"
+      data-category="General"
+      data-category-id="DIC_kwDOVgPP9M4DKORE"
+      data-mapping="pathname"
+      data-strict="0"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="bottom"
+      data-theme="dark"
+      data-lang="en"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async>
+    </script>
+  </div>
+
+  <div style="text-align:center;padding:24px 0 48px;color:var(--muted);font-size:0.82rem;">
+    <a href="/blog/" style="color:var(--accent);text-decoration:none;">← Back to Blog</a>
+  </div>
+</div>
+
+<script>
+document.querySelector('.nav__hamburger').addEventListener('click', function() {
+  document.querySelector('.nav__links').classList.toggle('open');
+});
+</script>
+</body>
+</html>
