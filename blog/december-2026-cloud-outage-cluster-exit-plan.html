@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Three Cloud Providers Hit in One Week. Your Exit Plan Should Already Exist. — EdgeIQ Labs</title>
+  <meta name="description" content="IONOS, Latitude.sh, and DigitalOcean all had incidents in the first week of December 2026. Different causes, same problem: if you depend on one vendor, you're exposed."/>
+  <meta property="og:title" content="Three Cloud Providers Hit in One Week. Your Exit Plan Should Already Exist."/>
+  <meta property="og:description" content="A cluster of cloud infrastructure incidents in December 2026 shows why exit planning belongs in procurement, not after the breach announcement."/>
+  <meta property="og:type" content="article"/><meta property="og:url" content="https://edgeiqlabs.com/blog/december-2026-cloud-outage-cluster-exit-plan.html"/>
+  <meta property="og:image" content="https://edgeiqlabs.com/og-preview.png"/>
+  <link rel="canonical" href="https://edgeiqlabs.com/blog/december-2026-cloud-outage-cluster-exit-plan.html"/>
+  <link rel="icon" type="image/png" href="/favicon.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Three Cloud Providers Hit in One Week. Your Exit Plan Should Already Exist.","datePublished":"2026-12-11","dateModified":"2026-12-11","author":{"@type":"Organization","name":"EdgeIQ Labs"},"publisher":{"@type":"Organization","name":"EdgeIQ Labs"}}</script>
+  <link rel="stylesheet" href="/css/design-system.css?v=10"/>
+  <style>
+    .prose h2{font-size:1.35rem;font-weight:700;margin:40px 0 14px;color:var(--text);}
+    .prose h3{font-size:1.1rem;font-weight:700;margin:28px 0 10px;color:var(--text);}
+    .prose p{margin-bottom:18px;color:var(--muted);}
+    .prose ul,.prose ol{margin:0 0 18px 24px;color:var(--muted);}
+    .prose li{margin-bottom:8px;}
+    .prose strong{color:var(--text);}
+    .prose a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s;}
+    .prose a:hover{border-bottom-color:var(--accent);}
+    .callout{background:var(--card2);border-left:3px solid var(--accent);padding:16px 20px;border-radius:0 8px 8px 0;margin:24px 0;font-size:0.92rem;}
+    .callout.warn{border-left-color:#f97316;}
+    .cta-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;margin:40px 0;text-align:center;}
+    .cta-box h3{margin:0 0 10px;font-size:1.2rem;}
+    .cta-box p{margin:0 0 18px;color:var(--muted);font-size:0.92rem;}
+    .btn{display:inline-block;background:var(--accent);color:#071018 !important;font-weight:700;padding:12px 24px;border-radius:8px;text-decoration:none;transition:transform .15s,filter .15s;}
+    .btn:hover{transform:translateY(-1px);filter:brightness(1.1);}
+    .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+    .tag{background:#1a2535;color:var(--accent);font-size:0.75rem;font-weight:600;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.04em;}
+    .tag.red{color:#ff6b6b;background:#1f1010;}
+    .hero{padding:56px 0 36px;}
+    h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;line-height:1.2;margin-bottom:16px;}
+    .meta{color:var(--muted);font-size:0.88rem;margin-bottom:32px;}
+    code{background:#0d1420;border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:0.88em;}
+  </style>
+<style>.nav-hamburger{display:none!important}@media(max-width:768px){.nav-hamburger{display:flex!important}}</style>
+</head>
+<body data-theme="dark">
+
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">
+      <img class="nav-logo-img" src="/logo-edgeiq-selected.png" alt="EdgeIQ Labs logo" />
+      <div class="nav-wordmark">
+        <div class="nav-brand-name">Edge<span>IQ</span> Labs</div>
+        <div class="nav-brand-tag">Cybersecurity · Hosting</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="/tools/">Free Tools</a>
+      <a href="/tools/">Dev Tools</a>
+      <a href="/compliance/">Compliance</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/blog/">Blog</a>
+      <a href="/pricing/" class="nav-cta">Get Protected</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<div class="container container--narrow">
+  <div class="hero">
+    <div class="tag-row">
+      <span class="tag red">Outage Cluster</span>
+      <span class="tag">Infrastructure</span>
+      <span class="tag">Cloud Resilience</span>
+      <span class="tag">Business Continuity</span>
+    </div>
+    <h1>Three Cloud Providers Hit in One Week. Your Exit Plan Should Already Exist.</h1>
+    <div class="meta">
+      <span>December 11, 2026</span>
+      <span>·</span>
+      <span>10 min read</span>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>The first ten days of December 2026 have been rough for anyone who runs workloads in the cloud. IONOS confirmed unauthorized access to its Public Cloud platform on December 2. Latitude.sh went offline entirely on December 7. DigitalOcean had a cloud functions outage on December 3 that took two days to resolve. Rackspace Spot is still shutting down permanently after its November credential compromise.</p>
+
+    <p>These are four separate companies with four separate failure modes. The pattern is not a coordinated attack or a shared upstream dependency. The pattern is that cloud providers fail, they fail independently, and when three of them fail in the same week, customers who built their businesses around a single vendor discover they have no plan B.</p>
+
+    <h2>What happened at each provider</h2>
+
+    <p>IONOS has had the longest-running incident. VPN gateway disruptions started on November 29. By November 30, the Kubernetes control plane API was unavailable. Services were partially restored on December 1, then degraded again on December 2 when IONOS confirmed unauthorized access to the Public Cloud environment. German outlets including heise reported it as a cyberattack. IONOS called it "unauthorized access" and restricted services as a precaution. A security advisory went up on December 3. As of today, there is no public disclosure of whether customer data was read or exfiltrated. If your workload touches IONOS, assume provider-side secrets are compromised and rotate everything.</p>
+
+    <p>Latitude.sh failed on December 7. The API, dashboard, CLI, and Terraform provider all went offline. Virtual machines were suspended. Bare-metal servers kept running because they don't depend on the control plane, but management access was gone. Customers were told to rotate all credentials. The cause has not been disclosed. This is a smaller provider, and smaller providers tend to have fewer resources for incident response and forensics. That doesn't make the outage less damaging if your infrastructure lives there.</p>
+
+    <p>DigitalOcean's incident was narrower. Three cloud functions services went down on December 3 and recovered by December 5. No data loss reported, no credential compromise, just unavailability. Two days of downtime is still two days of downtime if your application depends on those functions and you have no fallback.</p>
+
+    <p>Rackspace Spot is the most extreme case from the previous post in this series. Credential compromise on November 17 led to a permanent shutdown announcement. The service dies completely on December 8. No recovery, no migration extension. If you were still on Spot and hadn't moved by the deadline, your workload stopped.</p>
+
+    <h2>Different causes, same customer pain</h2>
+
+    <p>None of these incidents share a root cause. IONOS looks like external unauthorized access. Latitude.sh has an undisclosed cause. DigitalOcean was a service-specific failure. Rackspace Spot was a credential compromise that made the business untenable. The technical details differ. The impact on customers does not.</p>
+
+    <p>If your application runs on one provider and that provider has an incident, you are down. It doesn't matter whether the cause is a sophisticated attack, a misconfigured update, or a business decision to shut down. Your users can't reach you. Your revenue stops. Your team spends hours or days scrambling to rebuild somewhere else under pressure, which is exactly when mistakes happen.</p>
+
+    <p>The December 2026 cluster makes this visible because it happened all at once. But single-provider risk exists every day. You just don't notice it until the day it matters.</p>
+
+    <div class="callout warn">
+      <strong>Exit planning belongs in procurement, not after the breach announcement.</strong> When you sign up with a cloud provider, you should already know how you would leave. What format are your exports? How long do migrations take? What does your contract say about notice periods and data retention during shutdowns? If you can't answer these questions today, you're operating on faith.
+    </div>
+
+    <h2>Building an exit plan before you need it</h2>
+
+    <p>The components of a real exit plan are boring and specific. They are also the difference between a controlled migration and an emergency.</p>
+
+    <p><strong>Document your current setup as code.</strong> Terraform, Ansible, Pulumi, whatever you prefer. The point is that your infrastructure definition lives in version control, not in someone's head or in a provider-specific console. When you can reproduce your environment from code, switching providers becomes an engineering task instead of an archaeology project.</p>
+
+    <p><strong>Keep off-provider backups with tested restores.</strong> Backups stored on the same provider as your primary workload are not disaster recovery. They're local copies. Push database dumps, config files, and application artifacts to object storage or a separate VPS at a different company. Test the restore process quarterly. A backup you've never restored is a hypothesis.</p>
+
+    <p><strong>Use short DNS TTLs.</strong> If your DNS records have a 24-hour TTL, your failover window is 24 hours minimum. Set TTLs to 300 seconds for critical services. This costs nothing and gives you the ability to redirect traffic within minutes when something breaks.</p>
+
+    <p><strong>Use a secrets manager instead of storing credentials on disk.</strong> Provider-managed secret stores are convenient and vendor-locked. HashiCorp Vault, AWS Secrets Manager, or even encrypted git repositories with proper access controls let you rotate credentials without rebuilding infrastructure. When a provider tells you to rotate everything, you want that to be a script, not a weekend.</p>
+
+    <p><strong>Test failover twice yearly.</strong> Actually redirect traffic to your secondary environment. Verify that applications start, databases connect, and monitoring alerts fire. Failover testing that stays theoretical is just documentation. Failover testing that runs in production is confidence.</p>
+
+    <p><strong>Know your contract notice period.</strong> Some providers require 30 days' notice before termination. Others auto-renew unless you cancel within a specific window. Read the terms when you sign up, not when you're trying to leave.</p>
+
+    <h2>What migration actually costs</h2>
+
+    <p>For a small setup (three to five VMs, one database, under 500GB of storage), expect seven to thirteen engineer days for a full migration. That includes infrastructure-as-code translation, data transfer, DNS cutover, testing, and verification. At typical contractor rates, budget £3,500 to £6,500.</p>
+
+    <p>This assumes you already have documentation and backups. If you're starting from scratch during an active incident, double it. Emergency migrations cost more because they're slower, error-prone, and done under stress. The math favors building the exit plan now.</p>
+
+    <div class="cta-box">
+      <h3>Cheap insurance against expensive emergencies</h3>
+      <p>EdgeIQ Labs VPS hosting starts at $4/month. Bot hosting at $5/month. Wazuh SIEM for monitoring. Full root access, no vendor lock-in, and automated backups included. Spin up a disaster recovery box today so you have somewhere to stand when your primary host doesn't.</p>
+      <a href="/vps/" class="btn">View VPS Plans →</a>
+    </div>
+
+    <div class="callout">
+      <strong>Stay ahead of the next incident.</strong> Get security insights and infrastructure tips delivered to your inbox. No spam, no fluff, just signal.
+      <form id="nlf3" action="https://edgeiqlabs.com/api/newsletter" method="POST" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <input type="email" name="email" placeholder="you@company.com" required style="flex:1;min-width:200px;padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:0.92rem;"/>
+        <button type="submit" class="btn" style="padding:10px 20px;">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer style="border-top:1px solid var(--border);padding:40px 0;margin-top:60px;text-align:center;color:var(--muted);font-size:0.82rem;">
+  <div class="container">
+    <p>&copy; 2026 EdgeIQ Labs. All rights reserved.</p>
+    <p style="margin-top:8px;"><a href="/terms.html" style="color:var(--muted);">Terms</a> · <a href="/privacy.html" style="color:var(--muted);">Privacy</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
