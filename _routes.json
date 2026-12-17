@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/api/*", "/checkout/*", "/dashboard/*", "/pulse/*", "/play/*", "/integrations/manage/*"],
+  "exclude": ["/assets/*", "/images/*", "/favicon.ico", "/robots.txt", "/sitemap.xml", "/*.css", "/*.js", "/*.png", "/*.jpg", "/*.svg", "/*.woff2", "/*.woff", "/*.ttf"]
+}
