@@ -1023,6 +1023,45 @@
       opacity: 0;
     }
 
+
+
+/* === VIDEO CAROUSEL (CSS-only, zero JS) === */
+.video-carousel{position:relative;max-width:960px;margin:0 auto 48px;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#000;box-shadow:0 8px 32px rgba(0,0,0,0.4);}
+.video-carousel input[type=radio]{display:none;}
+.carousel-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.carousel-track::-webkit-scrollbar{display:none;}
+.carousel-slide{min-width:100%;scroll-snap-align:center;position:relative;flex-shrink:0;}
+.carousel-slide video{display:block;width:100%;height:auto;max-height:540px;object-fit:contain;background:#000;}
+.carousel-info{padding:20px 24px;text-align:center;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.8));}
+.carousel-info h3{font-size:1.2rem;font-weight:700;margin:0 0 6px;color:#fff;}
+.carousel-info p{font-size:0.88rem;color:var(--muted);margin:0 0 14px;line-height:1.5;}
+.carousel-info .btn{font-size:0.85rem;padding:10px 22px;}
+/* Navigation arrows */
+.carousel-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:100%;display:flex;justify-content:space-between;padding:0 12px;pointer-events:none;}
+.carousel-nav label{pointer-events:auto;background:rgba(0,0,0,0.6);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.2rem;transition:all 0.2s;backdrop-filter:blur(4px);}
+.carousel-nav label:hover{background:rgba(61,217,255,0.3);border-color:var(--accent);}
+/* Dot indicators */
+.carousel-dots{display:flex;justify-content:center;gap:8px;padding:14px 0;background:#0a1018;}
+.carousel-dots label{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.2);cursor:pointer;transition:all 0.3s;border:1px solid transparent;}
+.carousel-dots label:hover{background:rgba(255,255,255,0.5);}
+/* Active state via :checked */
+#vslide-1:checked ~ .carousel-track { scroll-snap-align: center; }
+#vslide-1:checked ~ .carousel-dots label:nth-child(1) { background:var(--accent);border-color:var(--accent);transform:scale(1.3); }
+#vslide-2:checked ~ .carousel-track { scroll-snap-align: center; }
+#vslide-2:checked ~ .carousel-dots label:nth-child(2) { background:var(--accent);border-color:var(--accent);transform:scale(1.3); }
+#vslide-3:checked ~ .carousel-track { scroll-snap-align: center; }
+#vslide-3:checked ~ .carousel-dots label:nth-child(3) { background:var(--accent);border-color:var(--accent);transform:scale(1.3); }
+#vslide-4:checked ~ .carousel-track { scroll-snap-align: center; }
+#vslide-4:checked ~ .carousel-dots label:nth-child(4) { background:var(--accent);border-color:var(--accent);transform:scale(1.3); }
+#vslide-5:checked ~ .carousel-track { scroll-snap-align: center; }
+#vslide-5:checked ~ .carousel-dots label:nth-child(5) { background:var(--accent);border-color:var(--accent);transform:scale(1.3); }
+#vslide-6:checked ~ .carousel-track { scroll-snap-align: center; }
+#vslide-6:checked ~ .carousel-dots label:nth-child(6) { background:var(--accent);border-color:var(--accent);transform:scale(1.3); }
+#vslide-7:checked ~ .carousel-track { scroll-snap-align: center; }
+#vslide-7:checked ~ .carousel-dots label:nth-child(7) { background:var(--accent);border-color:var(--accent);transform:scale(1.3); }
+#vslide-8:checked ~ .carousel-track { scroll-snap-align: center; }
+#vslide-8:checked ~ .carousel-dots label:nth-child(8) { background:var(--accent);border-color:var(--accent);transform:scale(1.3); }
+
 </style>
   <!-- Cloudflare Web Analytics — privacy-first, no cookie consent needed -->
   <script defer src="https://static.cloudflareinsights.com/static/cf-uar.js"></script>
@@ -1258,133 +1297,69 @@
       </div>
     </section>
 
-    <!-- Promo Video Feature Section -->
+        <!-- Promo Video Carousel (replaces 8 stacked video sections) -->
     <section style="padding:56px 0 48px;">
       <div class="container" style="max-width:960px;margin:0 auto;">
         <h2 style="text-align:center;font-size:1.5rem;margin:0 0 8px;font-weight:700;">See EdgeIQ Labs in Action</h2>
-        <p style="text-align:center;color:var(--muted);font-size:0.95rem;margin:0 0 32px;">47 seconds. Zero fluff. See what enterprise-grade security looks like at SMB prices.</p>
-        <div style="position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#000;box-shadow:0 8px 32px rgba(0,0,0,0.4);">
-          <video autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;height:auto;max-height:540px;object-fit:contain;">
-            <source src="/videos/edgeiq-promo.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div style="text-align:center;margin-top:24px;">
-          <a class="btn btn-primary" href="#pricing">Get Started →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bulk Scanner Promo Video -->
-    <section style="padding:0 0 48px;">
-      <div class="container" style="max-width:960px;margin:0 auto;">
-        <h2 style="text-align:center;font-size:1.5rem;margin:0 0 8px;font-weight:700;">Bulk Domain Scanner — See It in Action</h2>
-        <p style="text-align:center;color:var(--muted);font-size:0.95rem;margin:0 0 32px;">51 seconds. Scan 20 domains at once. Instant A-F grades. White-label reports for MSPs.</p>
-        <div style="position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#000;box-shadow:0 8px 32px rgba(0,0,0,0.4);">
-          <video autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;height:auto;max-height:540px;object-fit:contain;">
-            <source src="/videos/bulk-scanner-promo.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div style="text-align:center;margin-top:24px;">
-          <a class="btn btn-primary" href="/free-bulk-scanner/">Try Bulk Scanner Free →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Phishing Analyzer Promo Video -->
-    <section style="padding:0 0 48px;">
-      <div class="container" style="max-width:960px;margin:0 auto;">
-        <h2 style="text-align:center;font-size:1.5rem;margin:0 0 8px;font-weight:700;">Phishing Report Analyzer — See It in Action</h2>
-        <p style="text-align:center;color:var(--muted);font-size:0.95rem;margin:0 0 32px;">50 seconds. Paste email headers → instant verdict + forensic breakdown. Free tool, $29/mo Pro.</p>
-        <div style="position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#000;box-shadow:0 8px 32px rgba(0,0,0,0.4);">
-          <video autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;height:auto;max-height:540px;object-fit:contain;">
-            <source src="/videos/phish-analyzer-promo.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div style="text-align:center;margin-top:24px;">
-          <a class="btn btn-primary" href="/phish-analyzer/">Try Phishing Analyzer Free →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- DMARC Checker Promo Video -->
-    <section style="padding:0 0 48px;">
-      <div class="container" style="max-width:960px;margin:0 auto;">
-        <h2 style="text-align:center;font-size:1.5rem;margin:0 0 8px;font-weight:700;">Free DMARC Record Checker — See It in Action</h2>
-        <p style="text-align:center;color:var(--muted);font-size:0.95rem;margin:0 0 32px;">47 seconds. Check if your domain can be spoofed. Instant policy result with color-coded indicators.</p>
-        <div style="position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#000;box-shadow:0 8px 32px rgba(0,0,0,0.4);">
-          <video autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;height:auto;max-height:540px;object-fit:contain;">
-            <source src="/videos/dmarc-checker-promo.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div style="text-align:center;margin-top:24px;">
-          <a class="btn btn-primary" href="/free-dmarc-checker/">Check Your DMARC Free →</a>
+        <p style="text-align:center;color:var(--muted);font-size:0.95rem;margin:0 0 32px;">Swipe through product demos. Click any dot to jump to a specific tool.</p>
+        <div class="video-carousel">
+          <input type="radio" name="vcarousel" id="vslide-1" checked>
+          <input type="radio" name="vcarousel" id="vslide-2">
+          <input type="radio" name="vcarousel" id="vslide-3">
+          <input type="radio" name="vcarousel" id="vslide-4">
+          <input type="radio" name="vcarousel" id="vslide-5">
+          <input type="radio" name="vcarousel" id="vslide-6">
+          <input type="radio" name="vcarousel" id="vslide-7">
+          <input type="radio" name="vcarousel" id="vslide-8">
+          <div class="carousel-track">
+            <div class="carousel-slide">
+              <video autoplay muted loop playsinline preload="metadata"><source src="/videos/edgeiq-promo.mp4" type="video/mp4"></video>
+              <div class="carousel-info"><h3>EdgeIQ Labs Overview</h3><p>47 seconds. Zero fluff. See what enterprise-grade security looks like at SMB prices.</p><a class="btn btn-primary" href="#pricing">Get Started →</a></div>
+            </div>
+            <div class="carousel-slide">
+              <video muted loop playsinline preload="metadata"><source src="/videos/bulk-scanner-promo.mp4" type="video/mp4"></video>
+              <div class="carousel-info"><h3>Bulk Domain Scanner</h3><p>51 seconds. Scan 20 domains at once. Instant A-F grades. White-label reports for MSPs.</p><a class="btn btn-primary" href="/free-bulk-scanner/">Try Bulk Scanner Free →</a></div>
+            </div>
+            <div class="carousel-slide">
+              <video muted loop playsinline preload="metadata"><source src="/videos/phish-analyzer-promo.mp4" type="video/mp4"></video>
+              <div class="carousel-info"><h3>Phishing Report Analyzer</h3><p>50 seconds. Paste email headers → instant verdict + forensic breakdown. Free tool, $29/mo Pro.</p><a class="btn btn-primary" href="/phish-analyzer/">Try Phishing Analyzer Free →</a></div>
+            </div>
+            <div class="carousel-slide">
+              <video muted loop playsinline preload="metadata"><source src="/videos/dmarc-checker-promo.mp4" type="video/mp4"></video>
+              <div class="carousel-info"><h3>Free DMARC Record Checker</h3><p>47 seconds. Check if your domain can be spoofed. Instant policy result with color-coded indicators.</p><a class="btn btn-primary" href="/free-dmarc-checker/">Check Your DMARC Free →</a></div>
+            </div>
+            <div class="carousel-slide">
+              <video muted loop playsinline preload="metadata"><source src="/videos/spf-checker-promo.mp4" type="video/mp4"></video>
+              <div class="carousel-info"><h3>Free SPF Record Checker</h3><p>46 seconds. Validate your SPF record instantly. Parsed mechanisms, DNS lookup count, and misconfiguration warnings.</p><a class="btn btn-primary" href="/free-spf-checker/">Check Your SPF Free →</a></div>
+            </div>
+            <div class="carousel-slide">
+              <video muted loop playsinline preload="metadata"><source src="/videos/hosting-services-promo.mp4" type="video/mp4"></video>
+              <div class="carousel-info"><h3>EdgeIQ Labs Hosting</h3><p>51 seconds. VPS, web, game, and bot hosting on dedicated Dell PowerEdge hardware. Full root SSH, ZFS storage, from $4/mo.</p><a class="btn btn-primary" href="/hosting/">Explore Hosting Plans →</a></div>
+            </div>
+            <div class="carousel-slide">
+              <video muted loop playsinline preload="metadata"><source src="/videos/compliance-shield-promo.mp4" type="video/mp4"></video>
+              <div class="carousel-info"><h3>Compliance Shield</h3><p>HIPAA compliance for small healthcare practices. Automated monitoring, policy templates, and audit support from $299/mo.</p><a class="btn btn-primary" href="/compliance-shield/">Start Free Assessment →</a></div>
+            </div>
+            <div class="carousel-slide">
+              <video muted loop playsinline preload="metadata"><source src="/videos/shieldbuild-promo.mp4" type="video/mp4"></video>
+              <div class="carousel-info"><h3>ShieldBuild OSHA Compliance</h3><p>OSHA compliance for construction crews. Daily logs, inspection checklists, and incident reporting at flat-rate pricing from $99/mo.</p><a class="btn btn-primary" href="/shieldbuild/">View Pricing →</a></div>
+            </div>
+          </div>
+          <div class="carousel-dots">
+            <label for="vslide-1" aria-label="Go to slide 1"></label>
+            <label for="vslide-2" aria-label="Go to slide 2"></label>
+            <label for="vslide-3" aria-label="Go to slide 3"></label>
+            <label for="vslide-4" aria-label="Go to slide 4"></label>
+            <label for="vslide-5" aria-label="Go to slide 5"></label>
+            <label for="vslide-6" aria-label="Go to slide 6"></label>
+            <label for="vslide-7" aria-label="Go to slide 7"></label>
+            <label for="vslide-8" aria-label="Go to slide 8"></label>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SPF Checker Promo Video -->
-    <section style="padding:0 0 48px;">
-      <div class="container" style="max-width:960px;margin:0 auto;">
-        <h2 style="text-align:center;font-size:1.5rem;margin:0 0 8px;font-weight:700;">Free SPF Record Checker — See It in Action</h2>
-        <p style="text-align:center;color:var(--muted);font-size:0.95rem;margin:0 0 32px;">46 seconds. Validate your SPF record instantly. Parsed mechanisms, DNS lookup count, and misconfiguration warnings.</p>
-        <div style="position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#000;box-shadow:0 8px 32px rgba(0,0,0,0.4);">
-          <video autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;height:auto;max-height:540px;object-fit:contain;">
-            <source src="/videos/spf-checker-promo.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div style="text-align:center;margin-top:24px;">
-          <a class="btn btn-primary" href="/free-spf-checker/">Check Your SPF Free →</a>
-        </div>
-      </div>
-    </section>
 
-    <!-- Hosting Services Promo Video -->
-    <section style="padding:0 0 48px;">
-      <div class="container" style="max-width:960px;margin:0 auto;">
-        <h2 style="text-align:center;font-size:1.5rem;margin:0 0 8px;font-weight:700;">EdgeIQ Labs Hosting — See It in Action</h2>
-        <p style="text-align:center;color:var(--muted);font-size:0.95rem;margin:0 0 32px;">51 seconds. VPS, web, game, and bot hosting on dedicated Dell PowerEdge hardware. Full root SSH, ZFS storage, from $4/mo.</p>
-        <div style="position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#000;box-shadow:0 8px 32px rgba(0,0,0,0.4);">
-          <video autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;height:auto;max-height:540px;object-fit:contain;">
-            <source src="/videos/hosting-services-promo.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div style="text-align:center;margin-top:24px;">
-          <a class="btn btn-primary" href="/hosting/">Explore Hosting Plans →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Compliance Shield Promo Video -->
-    <section style="padding:0 0 48px;">
-      <div class="container" style="max-width:960px;margin:0 auto;">
-        <h2 style="text-align:center;font-size:1.5rem;margin:0 0 8px;font-weight:700;">Compliance Shield — See It in Action</h2>
-        <p style="text-align:center;color:var(--muted);font-size:0.95rem;margin:0 0 32px;">HIPAA compliance for small healthcare practices. Automated monitoring, policy templates, and audit support from $299/mo.</p>
-        <div style="position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#000;box-shadow:0 8px 32px rgba(0,0,0,0.4);">
-          <video autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;height:auto;max-height:540px;object-fit:contain;">
-            <source src="/videos/compliance-shield-promo.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div style="text-align:center;margin-top:24px;">
-          <a class="btn btn-primary" href="/compliance-shield/">Start Free Assessment →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ShieldBuild OSHA Promo Video -->
-    <section style="padding:0 0 48px;">
-      <div class="container" style="max-width:960px;margin:0 auto;">
-        <h2 style="text-align:center;font-size:1.5rem;margin:0 0 8px;font-weight:700;">ShieldBuild — See It in Action</h2>
-        <p style="text-align:center;color:var(--muted);font-size:0.95rem;margin:0 0 32px;">OSHA compliance for construction crews. Daily logs, inspection checklists, and incident reporting at flat-rate pricing from $99/mo.</p>
-        <div style="position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#000;box-shadow:0 8px 32px rgba(0,0,0,0.4);">
-          <video autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;height:auto;max-height:540px;object-fit:contain;">
-            <source src="/videos/shieldbuild-promo.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div style="text-align:center;margin-top:24px;">
-          <a class="btn btn-primary" href="/shieldbuild/">View Pricing →</a>
-        </div>
-      </div>
-    </section>
 
     <!-- Why EdgeIQ — Pillar Section -->
     <section id="why-edgeiq" style="padding:48px 0 40px;">
@@ -5341,5 +5316,33 @@ function toggleAdvancedTools() {
       update();
     })();
   </script>
+<script>
+// Pause off-screen carousel videos to save CPU/battery
+(function(){
+  var track=document.querySelector('.carousel-track');
+  if(!track)return;
+  var vids=track.querySelectorAll('video');
+  if(!vids.length)return;
+  function update(){
+    var rect=track.getBoundingClientRect();
+    var center=rect.left+rect.width/2;
+    vids.forEach(function(v){
+      var vr=v.getBoundingClientRect();
+      var vc=vr.left+vr.width/2;
+      if(Math.abs(vc-center)<vr.width/2){
+        if(v.paused)v.play().catch(function(){});
+      }else{
+        if(!v.paused)v.pause();
+      }
+    });
+  }
+  track.addEventListener('scroll',update,{passive:true});
+  update();
+  window.addEventListener('resize',update,{passive:true});
+  document.querySelectorAll('.carousel-dots label').forEach(function(dot){
+    dot.addEventListener('click',function(){setTimeout(update,350);});
+  });
+})();
+</script>
 </body>
 </html>
