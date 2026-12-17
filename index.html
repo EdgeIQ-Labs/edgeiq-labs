@@ -5329,31 +5329,89 @@ function toggleAdvancedTools() {
     })();
   </script>
 <script>
-// Pause off-screen carousel videos to save CPU/battery
+// Carousel: arrows + scroll/radio/title sync + video pause
 (function(){
-  var track=document.querySelector('.carousel-track');
-  if(!track)return;
-  var vids=track.querySelectorAll('video');
-  if(!vids.length)return;
-  function update(){
+  var carousel=document.querySelector('.video-carousel');
+  if(!carousel)return;
+  var track=carousel.querySelector('.carousel-track');
+  var slides=track.querySelectorAll('.carousel-slide');
+  var radios=carousel.querySelectorAll('input[type=radio]');
+  var total=slides.length;
+  if(!total)return;
+  var current=0;
+
+  // Create prev/next arrows at carousel container level
+  var prevBtn=document.createElement('label');
+  prevBtn.className='carousel-arrow prev';
+  prevBtn.setAttribute('aria-label','Previous slide');
+  prevBtn.innerHTML='\u2039';
+  var nextBtn=document.createElement('label');
+  nextBtn.className='carousel-arrow next';
+  nextBtn.setAttribute('aria-label','Next slide');
+  nextBtn.innerHTML='\u203A';
+  carousel.appendChild(prevBtn);
+  carousel.appendChild(nextBtn);
+
+  function goTo(idx){
+    if(idx<0)idx=total-1;
+    if(idx>=total)idx=0;
+    current=idx;
+    radios[idx].checked=true;
+    var slideW=slides[0].offsetWidth;
+    track.scrollTo({left:slideW*idx,behavior:'smooth'});
+    updateVideos();
+  }
+
+  prevBtn.addEventListener('click',function(e){e.preventDefault();goTo(current-1);});
+  nextBtn.addEventListener('click',function(e){e.preventDefault();goTo(current+1);});
+
+  function updateVideos(){
     var rect=track.getBoundingClientRect();
     var center=rect.left+rect.width/2;
-    vids.forEach(function(v){
-      var vr=v.getBoundingClientRect();
-      var vc=vr.left+vr.width/2;
-      if(Math.abs(vc-center)<vr.width/2){
+    slides.forEach(function(s,i){
+      var v=s.querySelector('video');
+      if(!v)return;
+      var sr=s.getBoundingClientRect();
+      var sc=sr.left+sr.width/2;
+      if(Math.abs(sc-center)<sr.width*0.6){
         if(v.paused)v.play().catch(function(){});
       }else{
         if(!v.paused)v.pause();
       }
     });
   }
-  track.addEventListener('scroll',update,{passive:true});
-  update();
-  window.addEventListener('resize',update,{passive:true});
-  document.querySelectorAll('.carousel-dots label').forEach(function(dot){
-    dot.addEventListener('click',function(){setTimeout(update,350);});
+
+  // Sync radio state after scroll settles
+  var scrollTimer;
+  track.addEventListener('scroll',function(){
+    clearTimeout(scrollTimer);
+    scrollTimer=setTimeout(function(){
+      var slideW=slides[0].offsetWidth;
+      var idx=Math.round(track.scrollLeft/slideW);
+      if(idx!==current&&idx>=0&&idx<total){
+        current=idx;
+        radios[idx].checked=true;
+      }
+      updateVideos();
+    },100);
+  },{passive:true});
+
+  // Dot/radio clicks
+  radios.forEach(function(r,i){
+    r.addEventListener('change',function(){goTo(i);});
   });
+
+  // Keyboard nav when carousel is in viewport
+  document.addEventListener('keydown',function(e){
+    var cr=carousel.getBoundingClientRect();
+    if(cr.top>window.innerHeight||cr.bottom<0)return;
+    if(e.key==='ArrowLeft')goTo(current-1);
+    if(e.key==='ArrowRight')goTo(current+1);
+  });
+
+  // Init
+  goTo(0);
+  window.addEventListener('resize',function(){goTo(current);},{passive:true});
 })();
 </script>
 </body>
