@@ -1036,10 +1036,14 @@
 .carousel-info h3{font-size:1.2rem;font-weight:700;margin:0 0 6px;color:#fff;}
 .carousel-info p{font-size:0.88rem;color:var(--muted);margin:0 0 14px;line-height:1.5;}
 .carousel-info .btn{font-size:0.85rem;padding:10px 22px;}
-/* Navigation arrows */
-.carousel-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:100%;display:flex;justify-content:space-between;padding:0 12px;pointer-events:none;}
-.carousel-nav label{pointer-events:auto;background:rgba(0,0,0,0.6);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.2rem;transition:all 0.2s;backdrop-filter:blur(4px);}
-.carousel-nav label:hover{background:rgba(61,217,255,0.3);border-color:var(--accent);}
+/* Video title overlay */
+.carousel-title{position:absolute;top:16px;left:0;right:0;text-align:center;z-index:5;pointer-events:none;}
+.carousel-title span{display:inline-block;background:rgba(0,0,0,0.7);color:#fff;font-size:0.82rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;padding:6px 16px;border-radius:6px;border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(4px);}
+/* Navigation arrows (inside each slide for CSS-only targeting) */
+.carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:10;background:rgba(0,0,0,0.6);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.3rem;transition:all 0.2s;backdrop-filter:blur(4px);user-select:none;}
+.carousel-arrow:hover{background:rgba(61,217,255,0.3);border-color:var(--accent);}
+.carousel-arrow.prev{left:14px;}
+.carousel-arrow.next{right:14px;}
 /* Dot indicators */
 .carousel-dots{display:flex;justify-content:center;gap:8px;padding:14px 0;background:#0a1018;}
 .carousel-dots label{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.2);cursor:pointer;transition:all 0.3s;border:1px solid transparent;}
@@ -1313,34 +1317,58 @@
           <input type="radio" name="vcarousel" id="vslide-8">
           <div class="carousel-track">
             <div class="carousel-slide">
+              <div class="carousel-title"><span>EdgeIQ Labs Overview</span></div>
+              <label for="vslide-8" class="carousel-arrow prev" aria-label="Previous slide">&#8249;</label>
+              <label for="vslide-2" class="carousel-arrow next" aria-label="Next slide">&#8250;</label>
               <video autoplay muted loop playsinline preload="metadata"><source src="/videos/edgeiq-promo.mp4" type="video/mp4"></video>
               <div class="carousel-info"><h3>EdgeIQ Labs Overview</h3><p>47 seconds. Zero fluff. See what enterprise-grade security looks like at SMB prices.</p><a class="btn btn-primary" href="#pricing">Get Started →</a></div>
             </div>
             <div class="carousel-slide">
+              <div class="carousel-title"><span>Bulk Domain Scanner</span></div>
+              <label for="vslide-1" class="carousel-arrow prev" aria-label="Previous slide">&#8249;</label>
+              <label for="vslide-3" class="carousel-arrow next" aria-label="Next slide">&#8250;</label>
               <video muted loop playsinline preload="metadata"><source src="/videos/bulk-scanner-promo.mp4" type="video/mp4"></video>
               <div class="carousel-info"><h3>Bulk Domain Scanner</h3><p>51 seconds. Scan 20 domains at once. Instant A-F grades. White-label reports for MSPs.</p><a class="btn btn-primary" href="/free-bulk-scanner/">Try Bulk Scanner Free →</a></div>
             </div>
             <div class="carousel-slide">
+              <div class="carousel-title"><span>Phishing Report Analyzer</span></div>
+              <label for="vslide-2" class="carousel-arrow prev" aria-label="Previous slide">&#8249;</label>
+              <label for="vslide-4" class="carousel-arrow next" aria-label="Next slide">&#8250;</label>
               <video muted loop playsinline preload="metadata"><source src="/videos/phish-analyzer-promo.mp4" type="video/mp4"></video>
               <div class="carousel-info"><h3>Phishing Report Analyzer</h3><p>50 seconds. Paste email headers → instant verdict + forensic breakdown. Free tool, $29/mo Pro.</p><a class="btn btn-primary" href="/phish-analyzer/">Try Phishing Analyzer Free →</a></div>
             </div>
             <div class="carousel-slide">
+              <div class="carousel-title"><span>DMARC Record Checker</span></div>
+              <label for="vslide-3" class="carousel-arrow prev" aria-label="Previous slide">&#8249;</label>
+              <label for="vslide-5" class="carousel-arrow next" aria-label="Next slide">&#8250;</label>
               <video muted loop playsinline preload="metadata"><source src="/videos/dmarc-checker-promo.mp4" type="video/mp4"></video>
               <div class="carousel-info"><h3>Free DMARC Record Checker</h3><p>47 seconds. Check if your domain can be spoofed. Instant policy result with color-coded indicators.</p><a class="btn btn-primary" href="/free-dmarc-checker/">Check Your DMARC Free →</a></div>
             </div>
             <div class="carousel-slide">
+              <div class="carousel-title"><span>SPF Record Checker</span></div>
+              <label for="vslide-4" class="carousel-arrow prev" aria-label="Previous slide">&#8249;</label>
+              <label for="vslide-6" class="carousel-arrow next" aria-label="Next slide">&#8250;</label>
               <video muted loop playsinline preload="metadata"><source src="/videos/spf-checker-promo.mp4" type="video/mp4"></video>
               <div class="carousel-info"><h3>Free SPF Record Checker</h3><p>46 seconds. Validate your SPF record instantly. Parsed mechanisms, DNS lookup count, and misconfiguration warnings.</p><a class="btn btn-primary" href="/free-spf-checker/">Check Your SPF Free →</a></div>
             </div>
             <div class="carousel-slide">
+              <div class="carousel-title"><span>EdgeIQ Hosting</span></div>
+              <label for="vslide-5" class="carousel-arrow prev" aria-label="Previous slide">&#8249;</label>
+              <label for="vslide-7" class="carousel-arrow next" aria-label="Next slide">&#8250;</label>
               <video muted loop playsinline preload="metadata"><source src="/videos/hosting-services-promo.mp4" type="video/mp4"></video>
               <div class="carousel-info"><h3>EdgeIQ Labs Hosting</h3><p>51 seconds. VPS, web, game, and bot hosting on dedicated Dell PowerEdge hardware. Full root SSH, ZFS storage, from $4/mo.</p><a class="btn btn-primary" href="/hosting/">Explore Hosting Plans →</a></div>
             </div>
             <div class="carousel-slide">
+              <div class="carousel-title"><span>Compliance Shield</span></div>
+              <label for="vslide-6" class="carousel-arrow prev" aria-label="Previous slide">&#8249;</label>
+              <label for="vslide-8" class="carousel-arrow next" aria-label="Next slide">&#8250;</label>
               <video muted loop playsinline preload="metadata"><source src="/videos/compliance-shield-promo.mp4" type="video/mp4"></video>
               <div class="carousel-info"><h3>Compliance Shield</h3><p>HIPAA compliance for small healthcare practices. Automated monitoring, policy templates, and audit support from $299/mo.</p><a class="btn btn-primary" href="/compliance-shield/">Start Free Assessment →</a></div>
             </div>
             <div class="carousel-slide">
+              <div class="carousel-title"><span>ShieldBuild OSHA</span></div>
+              <label for="vslide-7" class="carousel-arrow prev" aria-label="Previous slide">&#8249;</label>
+              <label for="vslide-1" class="carousel-arrow next" aria-label="Next slide">&#8250;</label>
               <video muted loop playsinline preload="metadata"><source src="/videos/shieldbuild-promo.mp4" type="video/mp4"></video>
               <div class="carousel-info"><h3>ShieldBuild OSHA Compliance</h3><p>OSHA compliance for construction crews. Daily logs, inspection checklists, and incident reporting at flat-rate pricing from $99/mo.</p><a class="btn btn-primary" href="/shieldbuild/">View Pricing →</a></div>
             </div>
